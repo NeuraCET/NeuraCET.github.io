@@ -1,0 +1,145 @@
+---
+const { preview } = Astro.props
+const photos = [
+  ['Arena interface', 'Gold waves crossing the AI Arena title on the Drishti ’26 welcome screen'],
+  ['Three-laptop setup', 'Two AI speakers flank the central Arena display at the exhibition'],
+  ['At the exhibition', 'A student operates the laptops at the AI Arena booth'],
+  ['Behind the scenes', 'Two developers working on AI Arena in the lab'],
+  ['Inside the lab', 'The development team testing code across several computers'],
+]
+---
+{preview ? (
+  <a href="/projects/#arena" aria-label="Explore AI Arena">
+    <img class="cover" src="/assets/arena/0-1600.webp" alt={photos[0][1]} loading="lazy" />
+  </a>
+) : (
+  <section class="gallery" aria-label="AI Arena gallery">
+    <div class="stage">
+      <img src="/assets/arena/0-1600.webp" alt={photos[0][1]} />
+      <canvas aria-hidden="true"></canvas>
+      <video hidden playsinline controls preload="none" src="/assets/arena/demo.mp4" aria-label="AI Arena live demonstration"></video>
+    </div>
+    <div class="rail">
+      {photos.map(([title,alt],i)=>(
+        <button aria-label={title} data-alt={alt} aria-pressed={i===0?'true':'false'}>
+          <img src={'/assets/arena/'+i+'-240.webp'} alt="" />
+        </button>
+      ))}
+      <button class="play" aria-label="Play demo" aria-pressed="false">▶ Demo</button>
+    </div>
+    <div class="caption"><span>01 / 06</span><strong>{photos[0][0]}</strong>
+      <button class="toggle" hidden></button>
+    </div>
+  </section>
+)}
+<script>
+  import { distortion } from './distortion.js'
+  for (const gallery of document.querySelectorAll<HTMLElement>('.gallery')) {
+    const stage = gallery.querySelector<HTMLElement>('.stage')!
+    const image = stage.querySelector('img')!
+    const video = stage.querySelector('video')!
+    const buttons = [...gallery.querySelectorAll<HTMLButtonElement>('.rail button')]
+    const reset = distortion(stage, image, stage.querySelector('canvas')!)
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    let current = 0
+    const toggle = gallery.querySelector<HTMLButtonElement>('.toggle')!
+    let paused = reduced.matches
+    let visible = false
+    let timer: number | undefined
+    function schedule() {
+      clearTimeout(timer)
+      toggle.hidden = !video.hidden
+      toggle.textContent = paused ? '▶ Play' : 'Ⅱ Pause'
+      toggle.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow')
+      if (paused || !visible || document.hidden || !video.hidden) return
+      timer = window.setTimeout(() => select((current + 1) % (buttons.length - 1)), 3000)
+    }
+    toggle.onclick = () => {
+      paused = !paused
+      schedule()
+    }
+    new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= 0.3
+      schedule()
+    }, { threshold: 0.3 }).observe(stage)
+    document.addEventListener('visibilitychange', schedule)
+    reduced.addEventListener('change', () => {
+      paused = reduced.matches
+      schedule()
+    })
+    stage.addEventListener('pointermove', () => {
+      if (timer !== undefined) {
+        clearTimeout(timer)
+        timer = undefined
+      }
+    })
+    stage.addEventListener('pointerleave', schedule)
+    stage.addEventListener('pointercancel', schedule)
+    function select(index: number) {
+      const button = buttons[index]
+      const demo = button.classList.contains('play')
+      reset()
+      buttons[current].setAttribute('aria-pressed','false')
+      current = index
+      button.setAttribute('aria-pressed','true')
+      gallery.querySelector('span')!.textContent = '0'+(index+1)+' / 06'
+      gallery.querySelector('strong')!.textContent = demo ? 'Arena in action' : button.getAttribute('aria-label')!
+      image.hidden = demo
+      video.hidden = !demo
+      schedule()
+      if (demo) {
+        video.play().catch(()=>{ /* Native controls remain available for manual playback. */ })
+        return
+      }
+      video.pause()
+      image.alt = button.dataset.alt!
+      image.src = '/assets/arena/'+index+'-1600.webp'
+      image.decode().then(()=>{
+        if (current === index && !reduced.matches)
+          image.animate([{clipPath:'inset(0 100% 0 0)',scale:1.06},{clipPath:'inset(0)',scale:1}],{duration:440,easing:'cubic-bezier(.16,.8,.2,1)'})
+      }).catch(()=>{})
+    }
+    buttons.forEach((button,i)=>button.onclick=()=>select(i))
+    function step(delta:number) {
+      select((current+delta+buttons.length)%buttons.length)
+      buttons[current].focus({preventScroll:true})
+    }
+    gallery.querySelector('.rail')!.addEventListener('keydown', (event:Event)=>{
+      const key = (event as KeyboardEvent).key
+      if (key==='ArrowRight' || key==='ArrowLeft') {
+        event.preventDefault()
+        step(key==='ArrowRight'?1:-1)
+      }
+    })
+    let start = 0
+    image.ontouchstart = e=>start=e.touches[0].clientX
+    image.ontouchend = e=>{
+      const distance = start-e.changedTouches[0].clientX
+      if (Math.abs(distance)> 50) step(Math.sign(distance))
+    }
+  }
+</script>
+<style>
+  .gallery {min-width:0}
+  .cover {display:block;width:100%;height:auto}
+  .stage {position:relative;aspect-ratio:16/9;background:black;overflow:hidden;border:1px solid #ffffff30}
+  .stage > * {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .stage video,.stage img[src$="/0-1600.webp"] {object-fit:contain}
+  .stage img {touch-action:pan-y pinch-zoom}
+  canvas {pointer-events:none}
+  .rail {display:grid;grid-template-columns:repeat(5,1fr) 1.4fr;gap:clamp(4px,.65vw,10px);margin:12px 0 16px}
+  button {position:relative;padding:0;border:0;min-width:0;width:100%;height:clamp(44px,4.6vw,74px);background:#111;color:inherit;cursor:pointer}
+  button img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6;transition:opacity .25s}
+  button:hover img,button[aria-pressed=true] img {opacity:1}
+  button:after {content:'';position:absolute;inset:auto 0 -5px;height:3px;background:var(--accent);transform-origin:left;scale:0 1;transition:scale .3s}
+  button[aria-pressed=true]:after {scale:1}
+  button:focus-visible {outline:2px solid var(--text)}
+  .play {aspect-ratio:auto;background:var(--accent);color:#10100e;font:700 clamp(10px,1vw,14px) var(--mono);transition:background .2s}
+  .play:hover {background:var(--text)}
+  .caption {display:flex;gap:16px;align-items:center;text-transform:uppercase;font:500 11px var(--mono);letter-spacing:.06em}
+  .caption span {color:var(--accent)}
+  .caption:after {content:'';height:1px;background:#ffffff38;flex:1}
+  .toggle {order:1;width:auto;height:auto;min-height:36px;background:transparent;font:inherit;text-transform:uppercase;white-space:nowrap}
+  .toggle:hover {color:var(--accent)}
+  @media(max-width:440px){.caption{gap:6px;font-size:10px}}
+</style>

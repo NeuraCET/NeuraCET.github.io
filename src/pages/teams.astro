@@ -1,5 +1,6 @@
 ---
 import Network from '../components/Network.astro'
+import PageTitle from '../components/PageTitle.astro'
 import Layout from '../components/Layout.astro'
 import { teams, leadership, committee } from '../data/club'
 ---
@@ -7,7 +8,7 @@ import { teams, leadership, committee } from '../data/club'
 <Layout title="Teams" description="Meet the six NeuraCET teams and founding executive committee.">
   <section class="wrap block">
     <div class="teamTitle">
-      <h1>Our teams<em>.</em></h1><a class="textLink" href="#execom">Founding Execom ↓</a>
+      <PageTitle title="Our teams" /><a class="textLink" href="#execom">Founding Execom ↓</a>
     </div>
     <div class="explorer" id="technical">
       <Network />
@@ -19,7 +20,9 @@ import { teams, leadership, committee } from '../data/club'
                 <div class="intro">
                   <div class="label">{team.technical ? 'Technical' : 'Non-technical'}</div>
 
-                  <h2>{team.name}</h2>
+                  <h2 aria-label={team.name}>{Array.from(team.name).map(letter => (
+                    letter === ' ' ? ' ' : <span aria-hidden="true">{letter}</span>
+                  ))}</h2>
                 </div>
                 <div>
                   <p>{team.description}</p>
@@ -97,6 +100,12 @@ import { teams, leadership, committee } from '../data/club'
       document.getElementById(link.hash.slice(1))!.hidden = !selected
     })
     if (current && active !== current && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const letters = panel.querySelectorAll<HTMLElement>('article:not([hidden]) h2 span')
+      const glyphs = '01+#%<>/*'
+      letters.forEach((letter, index) => {
+        letter.dataset.glyph = glyphs[Math.floor(Math.random() * glyphs.length)]
+        letter.style.setProperty('--delay', (70 + index * 21) + 'ms')
+      })
       const after = panel.getBoundingClientRect().height
       resize = panel.animate([{ height: before + 'px' }, { height: after + 'px' }], {
         duration: 300,
@@ -126,7 +135,7 @@ import { teams, leadership, committee } from '../data/club'
     gap: 12px;
     margin-bottom: 44px;
   }
-  .teamTitle h1 {
+  .teamTitle :global(h1) {
     margin: 0;
   }
   .projectLink {
@@ -156,6 +165,25 @@ import { teams, leadership, committee } from '../data/club'
     padding: clamp(24px, 4vw, 64px);
     box-shadow: 8px 8px var(--accent);
     margin: 0 8px 12px 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .panels h2 span[data-glyph] {
+      position: relative;
+      animation: resolve-letter 1ms var(--delay) backwards;
+    }
+    .panels h2 span[data-glyph]::before {
+      content: attr(data-glyph);
+      position: absolute;
+      inset: 0;
+      color: var(--accent);
+      animation: scramble var(--delay) steps(1) forwards;
+    }
+    @keyframes resolve-letter {from {color:transparent}}
+    @keyframes scramble {
+      35% {content:'0'}
+      65% {content:'×'}
+      100% {opacity:0}
+    }
   }
   .panels h2 {
     font-size: clamp(40px, 5vw, 80px);

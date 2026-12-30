@@ -1,0 +1,24 @@
+---
+const { title } = Astro.props
+let order = 0
+---
+<h1 aria-label={title + '.'}>{title.split(' ').map((word:string, index:number) => (
+  <>{index > 0 && ' '}<span aria-hidden="true">{Array.from(word).map(letter =>
+    <i style={'--order:' + order++}>{letter}</i>
+  )}</span></>
+))}<em aria-hidden="true" style={'--order:' + order}>.</em></h1>
+<style>
+  span { white-space: nowrap }
+  i, em { font-style: normal; display: inline-block }
+  @media (prefers-reduced-motion:no-preference) {
+    i, em {
+      animation: lift-letter .62s cubic-bezier(.16,.84,.22,1) calc(.09s + var(--order) * 24ms) backwards;
+      transform-origin: bottom left;
+    }
+    @keyframes lift-letter {
+      from { opacity:0; transform:translateY(.38em) rotate(7deg) }
+      65% { opacity:1; transform:translateY(-.025em) }
+      to { transform:none }
+    }
+  }
+</style>

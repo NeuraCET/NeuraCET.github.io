@@ -1,0 +1,40 @@
+---
+const { step } = Astro.props
+---
+<svg class="diagram" viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+  {step === 1 && <>
+    {[0,60,120].map(angle => <g transform={'rotate('+angle+' 60 60)'}>
+      <ellipse cx="60" cy="60" rx="53" ry="19"/>
+      <circle cx="113" cy="60" r="4" fill="currentColor"/>
+    </g>)}
+    <circle cx="60" cy="60" r="10" fill="var(--accent)" />
+  </>}
+  {step === 2 && [84,60,36].map((y,index) => (
+    <g transform={'translate(0 '+y+')'}>
+      <path class="layer" style={'--i:'+index} d="M6 0 60 -27 114 0 60 27Z M6 0v7l54 27 54-27V0 M60 27v7"
+        fill={['#ff5a1f','#f7ff00','#f3efe2'][index]}/>
+    </g>
+  ))}
+  {step === 3 && <>
+    {Array.from({length:12},(_,i)=>
+      <g transform={'rotate('+i*30+' 60 60)'}>
+        <path d="M60 60V9M60 32L85.5 16" />
+        <circle cx="60" cy="9" r="4" fill="var(--accent-2)"/>
+        <circle cx="60" cy="32" r="3" fill="var(--accent)"/>
+      </g>)}
+    <circle cx="60" cy="60" r="11" fill="var(--accent)"/>
+  </>}
+</svg>
+<style>
+  .diagram {position:absolute;width:32%;right:6%;top:21%;max-width:145px}
+  @media(prefers-reduced-motion:no-preference) {
+    :global(.arrived) .diagram {animation:assemble .85s cubic-bezier(.15,.8,.26,1.18) .2s backwards}
+    :global(.arrived) .diagram:not(:has(.layer)) {animation:assemble .85s ease-out .2s backwards, orbit 32s linear infinite}
+    .layer {animation:stack 3s ease-in-out calc(var(--i) * -.24s) infinite}
+    :global(.roadmap-step:hover) .diagram {scale:1.1}
+    .diagram {transition:scale .4s}
+    @keyframes assemble {from{opacity:0;transform:scale(.2) rotate(-100deg)}}
+    @keyframes orbit {to{rotate:360deg}}
+    @keyframes stack {50%{translate:0 -9px}}
+  }
+</style>

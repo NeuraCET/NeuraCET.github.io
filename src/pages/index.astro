@@ -1,6 +1,7 @@
 ---
 import Layout from '../components/Layout.astro'
 import Mark from '../components/Mark.astro'
+import Mission from '../components/Mission.astro'
 import Roadmap from '../components/Roadmap.astro'
 import Headline from '../components/Headline.astro'
 import Field from '../components/Field.astro'
@@ -80,7 +81,7 @@ import { memberCount, portal, recruitment } from '../data/club'
   </section>
   <div class="ticker" aria-hidden="true">
     {
-      [1, 2, 3, 4].map(() => (
+      Array.from({ length: 7 }).map(() => (
         <span>
           Think <b>✳</b> Build <b>✳</b> Ship <b>✳</b> Learn <b>✳</b> Repeat <b>✳</b>
         </span>
@@ -94,10 +95,11 @@ import { memberCount, portal, recruitment } from '../data/club'
         <p>
           A mentored, 20-week engineering programme for CET students, from Python fundamentals to a
           working AI system.
-        </p><a class="button" href={portal}>Explore AI Activators ↗</a>
+        </p><a class="button" href={portal} target="_blank" rel="noopener noreferrer">Explore AI Activators ↗</a>
       </div>
     </div>
   </section>
+  <Mission />
   <section class="wrap block"><h2>Selected work<em>.</em></h2><Projects preview /></section>
   <Roadmap />
   <section class="wrap block split">

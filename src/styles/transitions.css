@@ -2,6 +2,11 @@
   navigation: auto;
 }
 
+html {
+  scrollbar-gutter: stable;
+  background: var(--bg);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -15,31 +20,24 @@
   }
   ::view-transition-group(site-header),
   ::view-transition-group(route-indicator) {
-    animation-duration: 0.38s;
-    animation-timing-function: cubic-bezier(0.2, 0.78, 0.2, 1);
+    animation-duration: .62s;
+    animation-timing-function: cubic-bezier(.22,.75,.18,1);
   }
   ::view-transition-old(root) {
-    animation: leave 0.32s ease-in both;
+    animation: leave .48s ease-in-out both;
+    mix-blend-mode: normal;
   }
   ::view-transition-new(root) {
-    animation: enter-page 0.46s cubic-bezier(0.22, 0.75, 0.16, 1) both;
+    animation: enter-page .66s cubic-bezier(.22,.7,.18,1) both;
     mix-blend-mode: normal;
   }
   @keyframes leave {
-    to {
-      opacity: 0.25;
-      transform: translateY(-16px) scale(0.985);
-    }
+    to {opacity:0}
   }
   @keyframes enter-page {
-    from {
-      clip-path: polygon(0 0, 0 0, -15% 100%, 0 100%);
-      transform: translateX(22px);
-    }
-    to {
-      clip-path: polygon(0 0, 115% 0, 100% 100%, 0 100%);
-      transform: none;
-    }
+    from {opacity:0; transform:translateY(12px)}
+    75% {opacity:1}
+    to {transform:none}
   }
   #execom:target h2 {
     animation: ink-in 0.7s 0.25s backwards;
@@ -142,10 +140,7 @@
   }
   .hero h1,
   .panels article:not([hidden]) h2,
-  .roadmap-header.arrived h2,
-  .project.arrived h3,
-  .teamTitle h1,
-  .block > h1 {
+  .roadmap-header.arrived h2 {
     animation: typeset 0.72s cubic-bezier(0.2, 0.78, 0.2, 1) backwards;
   }
   .hero h1 {
@@ -166,10 +161,49 @@
       transform: none;
     }
   }
-  ::view-transition-old(root) {
-    animation-duration: 0.44s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .word-reveal.arrived {animation:none}
+  .word-reveal.arrived > span {
+    display:inline-block;
+    animation: focus-word .54s cubic-bezier(.2,.72,.2,1) calc(.13s + var(--word) * 65ms) backwards;
   }
-  ::view-transition-new(root) {
-    animation-duration: 0.5s;
+  @keyframes focus-word {
+    from {opacity:0; transform:translateY(.35em); filter:blur(5px)}
+    to {opacity:1; transform:none; filter:none}
   }
+  .row p.arrived, .project p.arrived, .exhibits p.arrived, .cap p.arrived {
+    animation: read-in .72s .24s ease-out backwards;
+  }
+  @keyframes read-in {
+    from {opacity:.1; transform:translateY(10px)}
+  }
+  .row {position:relative}
+  .row::before {
+    content:'';
+    position:absolute;
+    inset:-1px 0 auto;
+    height:1px;
+    background:linear-gradient(90deg,var(--accent),var(--accent-2),transparent 85%);
+    transform:scaleX(0);
+    transform-origin:left;
+  }
+  .row:has(.arrived)::before {animation:rule-in .95s ease-out forwards}
+  @keyframes rule-in {to{transform:scaleX(1)}}
+  .course details.arrived {animation:phase-in .52s ease-out backwards}
+  @keyframes phase-in {from{opacity:.25;transform:translateX(14px)}}
+  @supports (background-clip:text) {
+    .course details[open] summary {
+      background-image:linear-gradient(110deg,var(--accent-2) 35%,white 48%,var(--accent-2) 61%);
+      background-size:300% 100%;
+      background-clip:text;
+      color:transparent;
+      animation:shine 1.15s ease-out;
+    }
+    .course details[open] summary:after {color:var(--accent-2)}
+    @keyframes shine {from{background-position:100%}to{background-position:0%}}
+  }
+}
+@media (forced-colors:active) {
+  .course details[open] summary {color:CanvasText}
 }

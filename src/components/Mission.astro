@@ -1,0 +1,173 @@
+<section class="section mission-vision" id="mission" aria-labelledby="mission-heading">
+        <div class="wrap block">
+          <div class="mv-header reveal">
+            <div>
+              <div class="label">MISSION & VISION</div>
+              <h2 class="section-title" id="mission-heading">From AI <span class="title-accent-users">users</span> to AI <span class="title-accent-builders">builders</span>.</h2>
+            </div>
+            <p class="section-kicker">A manifesto for students who want to build, publish, collaborate, and solve real problems.</p>
+          </div>
+
+          <div class="mv-grid">
+            <article class="mv-panel mission-panel reveal" data-ghost="01">
+              <div class="mv-label"><span>MISSION</span><span>/ 01</span></div>
+              <div>
+                <h3>Build real AI skills.</h3>
+                <p>To help CET students move from passive AI users to active AI builders through hands-on projects, workshops, research, open-source contribution, and real-world problem solving, with an eventual goal of training a campus assistant on CET's NVIDIA A100 HPC.</p>
+              </div>
+            </article>
+
+            <article class="mv-panel vision-panel reveal" data-ghost="02">
+              <div class="mv-label"><span>VISION</span><span>/ 02</span></div>
+              <div>
+                <h3>Build a campus AI community.</h3>
+                <p>To make NeuraCET the central AI innovation community of CET, where students from every branch can learn, build, publish, collaborate, and create AI systems that solve meaningful problems.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+<style>
+    .mission-vision {
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(247, 242, 232, 0.045) 1px, transparent 1px),
+        linear-gradient(rgba(247, 242, 232, 0.045) 1px, transparent 1px),
+        var(--bg);
+      background-size: 54px 54px;
+    }
+
+    .mv-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: clamp(28px, 5vw, 52px);
+    }
+
+    .mv-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: clamp(18px, 3vw, 34px);
+      align-items: stretch;
+    }
+
+    .mv-panel {
+      position: relative;
+      min-height: 390px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 44px;
+      overflow: hidden;
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: clamp(24px, 4vw, 42px);
+      isolation: isolate;
+    }
+
+    .mv-panel::before {
+      content: attr(data-ghost);
+      position: absolute;
+      right: -0.12em;
+      bottom: -0.1em;
+      z-index: -1;
+      color: transparent;
+      -webkit-text-stroke: 1px currentColor;
+      font-family: var(--display);
+      font-size: clamp(9rem, 20vw, 18rem);
+      font-weight: 800;
+      line-height: 0.72;
+      letter-spacing: -0.12em;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .mv-panel::after {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      z-index: -1;
+      border: 1px solid currentColor;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .mv-panel.mission-panel {
+      color: var(--ink);
+      background: var(--surface);
+      box-shadow: 9px 9px 0 var(--accent);
+      transform: translateY(22px);
+    }
+
+    .mv-panel.vision-panel {
+      color: var(--text);
+      background:
+        radial-gradient(circle at 84% 18%, rgba(247, 255, 0, 0.18), transparent 28%),
+        linear-gradient(135deg, rgba(255, 90, 31, 0.2), transparent 36%),
+        var(--card);
+      box-shadow: 9px 9px 0 var(--accent-2);
+    }
+
+    .mv-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      color: inherit;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.74;
+    }
+
+    .mv-panel h3 {
+      max-width: 520px;
+      margin: 0 0 clamp(22px, 3vw, 34px);
+      font-family: var(--display);
+      font-size: clamp(3.2rem, 7vw, 7.2rem);
+      font-weight: 800;
+      line-height: 0.78;
+      letter-spacing: -0.095em;
+      text-transform: uppercase;
+    }
+
+    .mv-panel p {
+      max-width: 680px;
+      margin: 0;
+      font-size: clamp(1rem, 1.45vw, 1.18rem);
+      font-weight: 700;
+      line-height: 1.58;
+      letter-spacing: -0.02em;
+      opacity: 0.82;
+    }
+  .mission-vision {
+    --card:#151512;
+    --radius:24px;
+    --surface:#f3efe2;
+    --ink:var(--bg);
+    --border-strong:var(--text);
+  }
+  .mv-header h2 {margin:0}
+  .section-kicker {max-width:30ch}
+  .title-accent-users {text-decoration:line-through var(--accent) .07em}
+  .title-accent-builders {color:var(--accent-2)}
+  .mv-panel h3 {font-size:clamp(2rem,5.4vw,5.6rem);line-height:.94}
+  .mv-panel p {color:inherit}
+  .mv-panel::before {-webkit-text-stroke-color:var(--ink)}
+  .vision-panel::before {-webkit-text-stroke-color:var(--text)}
+  @media(max-width:850px) {
+    .mv-grid,.mv-header {display:grid;grid-template-columns:1fr;gap:24px}
+    .mv-panel.mission-panel {transform:none}
+    .mv-panel {min-height:0;padding:30px;gap:32px}
+    .mv-panel h3 {font-size:clamp(2rem,9vw,4rem)}
+    .section-kicker {margin:0;max-width:48ch}
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    .vision-panel.arrived {animation-delay:.12s}
+    .mv-panel.arrived::after {animation:trace 1s ease-out backwards}
+    @keyframes trace {from{clip-path:inset(0 100% 100% 0)}to{clip-path:inset(0)}}
+  }
+</style>

@@ -62,7 +62,7 @@ const links = [
         <nav id="nav">
           {
             links.map(([label, url]) => (
-              <a href={url} aria-current={Astro.url.pathname === url ? 'page' : undefined}>
+              <a href={url} target={url === portal ? "_blank" : undefined} rel={url === portal ? "noopener noreferrer" : undefined} aria-current={Astro.url.pathname === url ? 'page' : undefined}>
                 {label}
               </a>
             ))
@@ -75,10 +75,10 @@ const links = [
     <main>{Astro.url.pathname !== '/' && <Backdrop />}<slot /></main>
     <footer class="wrap">
       <strong>NeuraCET</strong>
-      <a href={community}>WhatsApp ↗</a><a href="https://www.instagram.com/neuracet/">Instagram ↗</a
+      <a href={community} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a href="https://www.instagram.com/neuracet/" target="_blank" rel="noopener noreferrer">Instagram ↗</a
       >
-      <a href="https://github.com/NeuraCET/">GitHub ↗</a><a
-        href="https://www.linkedin.com/in/neuracet/">LinkedIn ↗</a
+      <a href="https://github.com/NeuraCET/" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a
+        href="https://www.linkedin.com/in/neuracet/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a
       >
       <a href="mailto:neuracet26@gmail.com">neuracet26@gmail.com</a>
     </footer>

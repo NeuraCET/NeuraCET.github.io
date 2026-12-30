@@ -1,3 +1,6 @@
+---
+import Diagram from './Diagram.astro'
+---
 <section class="section roadmap" id="roadmap" aria-labelledby="roadmap-heading">
   <div class="wrap block">
     <div class="roadmap-header reveal">
@@ -11,6 +14,7 @@
     <div class="roadmap-track">
       <article class="roadmap-step reveal">
         <div class="roadmap-meta"><span>01 / Learn</span><span>Start</span></div>
+        <Diagram step={1} />
         <div class="roadmap-number" aria-hidden="true">01</div>
         <div>
           <h3>Learn</h3>
@@ -20,6 +24,7 @@
 
       <article class="roadmap-step reveal">
         <div class="roadmap-meta"><span>02 / Build</span><span>Ship</span></div>
+        <Diagram step={2} />
         <div class="roadmap-number" aria-hidden="true">02</div>
         <div>
           <h3>Build</h3>
@@ -32,6 +37,7 @@
 
       <article class="roadmap-step reveal">
         <div class="roadmap-meta"><span>03 / Scale</span><span>Launch</span></div>
+        <Diagram step={3} />
         <div class="roadmap-number" aria-hidden="true">03</div>
         <div>
           <h3>Scale</h3>
@@ -199,7 +205,7 @@
 
   .roadmap-number {
     font-family: var(--display);
-    font-size: clamp(8.5rem, 15vw, 13.4rem);
+    font-size: clamp(6rem, 11vw, 11rem);
     font-weight: 800;
     line-height: 0.68;
     letter-spacing: -0.13em;
@@ -295,6 +301,49 @@
     .roadmap-track {
       gap: 32px;
       margin-bottom: 12px;
+    }
+  }
+
+  .roadmap-step {container-type:inline-size}
+  .roadmap-number {font-size:min(48cqw, 11rem)}
+  .roadmap-step:nth-child(1) {--angle:-9deg; --shift:-12%; --delay:0s}
+  .roadmap-step:nth-child(2) {--angle:5deg; --shift:0%; --delay:.13s}
+  .roadmap-step:nth-child(3) {--angle:10deg; --shift:12%; --delay:.26s}
+  @media(prefers-reduced-motion:no-preference) {
+    .roadmap-track .roadmap-step.arrived {
+      animation:deal .85s cubic-bezier(.18,.85,.23,1.08) var(--delay) backwards;
+    }
+    .arrived .roadmap-number {animation:print .65s ease-out calc(.16s + var(--delay)) backwards}
+    .arrived h3 {animation:print .55s ease-out calc(.3s + var(--delay)) backwards}
+    .roadmap-track:has(.arrived)::before {
+      transform-origin:left top;
+      animation:connect 1.2s .15s ease-in-out backwards;
+    }
+    @keyframes deal {
+      from {translate:var(--shift) 90px;rotate:var(--angle);opacity:0;scale:.86}
+    }
+    @keyframes print {
+      from {clip-path:inset(-30% 110% -30% -10%);translate:-12px 0}
+      to {clip-path:inset(-30% -15% -30% -10%)}
+    }
+    @keyframes connect {from{scale:0 1}}
+    @supports (animation-timeline:view()) {
+      .roadmap-track {view-timeline:--track}
+      .roadmap-track:has(.arrived)::before {
+        animation:connect linear both;
+        animation-timeline:--track;
+        animation-range:entry 5% cover 60%;
+      }
+      .roadmap-step::before {
+        animation:slide-grid linear both;
+        animation-timeline:view();
+      }
+      @keyframes slide-grid {to{background-position:54px 108px}}
+    }
+    @media(max-width:960px) {
+      .roadmap-track .roadmap-step.arrived {animation-delay:0s}
+      @keyframes connect {from{scale:1 0}}
+      .roadmap-track:has(.arrived)::before {animation-range:entry 5% cover 85%}
     }
   }
 </style>

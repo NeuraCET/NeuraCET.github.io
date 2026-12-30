@@ -1,4 +1,5 @@
 ---
+import PageTitle from '../components/PageTitle.astro'
 import Layout from '../components/Layout.astro'
 import { community, portal, recruitment } from '../data/club'
 ---
@@ -8,7 +9,7 @@ import { community, portal, recruitment } from '../data/club'
   description="Join the NeuraCET student community and follow technical recruitment."
 >
   <section class="wrap block">
-    <h1>Join NeuraCET<em>.</em></h1>
+    <PageTitle title="Join NeuraCET" />
     <article class="split row">
       <h3>{recruitment.label}</h3><div>
         <p>
@@ -16,7 +17,7 @@ import { community, portal, recruitment } from '../data/club'
           application dates and selection details.
         </p>
         <div class="actions">
-          <a class="button" href={community}>Join WhatsApp ↗</a><a
+          <a class="button" href={community} target="_blank" rel="noopener noreferrer">Join WhatsApp ↗</a><a
             class="button outline"
             href={recruitment.url}>Explore teams</a
           >
@@ -33,7 +34,7 @@ import { community, portal, recruitment } from '../data/club'
       <h3>Looking for AI Activators?</h3><div>
         <p>The engineering cohort has its own application process and schedule.</p><a
           class="textLink"
-          href={portal}>Visit AI Activators ↗</a
+          href={portal} target="_blank" rel="noopener noreferrer">Visit AI Activators ↗</a
         >
       </div>
     </article>

@@ -176,15 +176,6 @@ nav a:hover::after {
   .ticker b {
     animation: spin 8s linear infinite;
   }
-  .project:hover .wave i {
-    animation: sound 0.62s ease-in-out infinite alternate;
-  }
-  .wave i:nth-child(3n) {
-    animation-delay: -0.3s !important;
-  }
-  .wave i:nth-child(4n) {
-    animation-delay: -0.5s !important;
-  }
   .branches a[aria-current='true']::after {
     animation: signal 2.2s infinite;
   }
@@ -233,7 +224,6 @@ nav a:hover::after {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .block > h1,
   .course,
   .cap,
   .exhibits article {
@@ -282,4 +272,10 @@ nav a:hover::after {
       animation-range: entry 0% entry 32%;
     }
   }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  a.magnetic {
+    transition: translate .52s cubic-bezier(.18,1.6,.32,1), background .22s, box-shadow .22s, color .22s;
+  }
+  a.magnetic:hover {transition-duration:.16s}
 }

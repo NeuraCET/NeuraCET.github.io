@@ -1,23 +1,14 @@
 ---
+import Arena from './Arena.astro'
 import { projects } from '../data/projects'
 const { preview } = Astro.props
 ---
 
 {
   projects.map((project) => (
-    <article class="project" id={project.id}>
-      <div class:list={['art', project.id]} aria-hidden="true">
-        {project.id === 'arena' ? (
-          <div class="wave">
-            {Array.from({ length: 72 }, (_, i) => (
-              <i
-                style={
-                  'height:' + (5 + Math.abs(Math.sin(i * 0.17) ** 3 * Math.cos(i * 3.4)) * 88) + '%'
-                }
-              />
-            ))}
-          </div>
-        ) : project.id === 'rag' ? (
+    <article class:list={['project', {featured: !preview && project.id === 'arena'}]} id={project.id}>
+      {project.id === 'arena' ? <Arena preview={preview}/> : <div class:list={['art', project.id]} aria-hidden="true">
+        {project.id === 'rag' ? (
           <div class="pages">
             <i />
             <i />
@@ -26,7 +17,7 @@ const { preview } = Astro.props
         ) : (
           <img src="/assets/branding/neuracet-mark-white.svg" alt="" />
         )}
-      </div>
+      </div>}
       <div>
         <div class="label">{project.status}</div>
         <>
@@ -60,22 +51,8 @@ const { preview } = Astro.props
     background: #22221f;
     overflow: hidden;
   }
-  .arena {
-    background: var(--accent);
-  }
-  .wave {
-    width: 86%;
-    height: 72%;
-    display: flex;
-    align-items: center;
-    gap: 1%;
-  }
-  .wave i {
-    flex: 1;
-    background: var(--bg);
-  }
-  .wave i:nth-child(n + 37) {
-    background: var(--text);
+  @media (min-width: 761px) {
+    .featured { grid-template-columns: 57% 1fr; gap: 5%; }
   }
   .rag {
     background: var(--text);
