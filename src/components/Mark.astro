@@ -1,0 +1,123 @@
+<div class="mark" aria-hidden="true">
+  <canvas></canvas>
+  <img src="/assets/branding/neuracet-mark-white.svg" alt="" />
+</div>
+<style>
+  .mark {
+    position: relative;
+    aspect-ratio: 1;
+    width: 114%;
+    margin-left: -7%;
+    touch-action: pan-y;
+  }
+  canvas,
+  img {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    margin: auto;
+  }
+  img {
+    width: 32%;
+    filter: drop-shadow(0 5px 15px #0009);
+  }
+  @media (max-width: 760px) {
+    .mark {
+      width: min(100%, 370px);
+      margin: -15px auto;
+    }
+  }
+</style>
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>('.mark canvas')!
+  const ctx = canvas.getContext('2d')!
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const { sin, cos, PI } = Math
+  const circle = 2 * PI
+  let targetX = 0,
+    targetY = 0,
+    x = 0,
+    y = 0
+  let visible = false,
+    frame = 0
+  const hero = canvas.closest('.hero')!
+  let lastPulse = -2000
+  hero.addEventListener('pointerdown', () => {
+    lastPulse = performance.now()
+  })
+  hero.addEventListener('pointermove', (event) => {
+    if (!(event instanceof PointerEvent)) return
+    const bounds = hero.getBoundingClientRect()
+    targetX = (event.clientX - bounds.left) / bounds.width - 0.5
+    targetY = (event.clientY - bounds.top) / bounds.height - 0.5
+  })
+  hero.addEventListener('pointerleave', () => {
+    targetX = targetY = 0
+  })
+
+  // Every strand follows the same centreline. Calculate its basis once per frame.
+  const samples = Array.from({ length: 160 }, (_, i) => {
+    const u = (circle * i) / 160
+    return { u, c: cos(u), s: sin(u) * 0.91, twistCos: 0, twistSin: 0, radius: 0 }
+  })
+  const strands = Array.from({ length: 86 }, (_, i) => {
+    const a = (circle * i) / 86
+    return { c: cos(a), s: sin(a), color: 'rgba(255,77,15,' + (0.39 + 0.19 * cos(a)) + ')' }
+  })
+  let previous = 0
+  let size = 0
+  function draw(now: number) {
+    ctx.setTransform(size, 0, 0, size, size / 2, size / 2)
+    ctx.clearRect(-0.5, -0.5, 1, 1)
+    const ease = 1 - Math.exp(-Math.min(64, now - previous) / 210)
+    previous = now
+    x += (targetX - x) * ease
+    y += (targetY - y) * ease
+    const phase = reduced.matches ? 0 : now * 0.00045
+    const age = (now - lastPulse) / 1000
+    const pulse = reduced.matches ? 0 : Math.exp(-age * 3) * Math.sin(age * 13)
+    // Sweep strands around a twisting elliptical cross-section.
+    ctx.globalCompositeOperation = 'lighter'
+    ctx.lineWidth = 0.001
+    for (const point of samples) {
+      const twist = 3 * point.u + phase + x * 3
+      point.twistCos = cos(twist)
+      point.twistSin = sin(twist)
+      point.radius = 0.33 + pulse * 0.052 + 0.038 * sin(twist + y * 3)
+    }
+    for (const strand of strands) {
+      ctx.beginPath()
+      ctx.strokeStyle = strand.color
+      for (const point of samples) {
+        const radius =
+          point.radius + 0.092 * strand.c * point.twistCos + 0.046 * strand.s * point.twistSin
+        const depth = 0.12 * strand.c * point.twistSin - 0.08 * strand.s * point.twistCos
+        ctx.lineTo(radius * point.c + depth * (0.32 + x), radius * point.s + depth * (0.48 + y))
+      }
+      ctx.closePath()
+      ctx.stroke()
+    }
+    if (visible && !reduced.matches) frame = requestAnimationFrame(draw)
+  }
+  function refresh() {
+    cancelAnimationFrame(frame)
+    if (!visible) return
+    const nextSize = Math.min(
+      1000,
+      Math.round(canvas.clientWidth * Math.min(devicePixelRatio, 1.5)),
+    )
+    if (nextSize !== size) {
+      size = nextSize
+      canvas.width = canvas.height = size
+    }
+    draw(performance.now())
+    canvas.classList.add('painted')
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting
+    refresh()
+  }).observe(canvas)
+  reduced.addEventListener('change', refresh)
+  new ResizeObserver(refresh).observe(canvas)
+</script>

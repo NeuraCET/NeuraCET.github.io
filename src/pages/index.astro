@@ -1,0 +1,111 @@
+---
+import Layout from '../components/Layout.astro'
+import Mark from '../components/Mark.astro'
+import Roadmap from '../components/Roadmap.astro'
+import Headline from '../components/Headline.astro'
+import Field from '../components/Field.astro'
+import Projects from '../components/Projects.astro'
+import '../styles/loader.css'
+import { memberCount, portal, recruitment } from '../data/club'
+---
+
+<Layout
+  title="Applied AI Club at CET Kerala"
+  description="Explore student-built AI projects and join NeuraCET at College of Engineering Trivandrum."
+>
+  <div class="logo-loader" aria-hidden="true" hidden>
+    <div class="logo-loader-content">
+      <img src="/assets/branding/neuracet-mark-white.svg" alt="" width="130" height="88" />
+      <span class="loader-line"></span>
+    </div>
+  </div>
+  <script is:inline>
+    if (document.body.classList.contains('intro')) {
+      const loader = document.querySelector('.logo-loader')
+      loader.hidden = false
+      const mark = loader.querySelector('img')
+
+      // Give the empty track a paint before starting the fill.
+      mark.decode().catch(() => {}).then(() => {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => loader.classList.add('running'))
+        })
+      })
+
+      loader.querySelector('.loader-line').addEventListener(
+        'animationend',
+        () => {
+          const destination = document.querySelector('.mark img')
+          if (!destination) return
+          const from = mark.getBoundingClientRect()
+          const to = destination.getBoundingClientRect()
+          const dx = to.left + to.width / 2 - from.left - from.width / 2
+          const dy = to.top + to.height / 2 - from.top - from.height / 2
+          const flight = mark.animate(
+            [
+              { transform: 'none' },
+              {
+                transform:
+                  'translate(' + dx + 'px,' + dy + 'px) scale(' + to.width / from.width + ')',
+              },
+            ],
+            { duration: 860, easing: 'cubic-bezier(.72,0,.16,1)', fill: 'forwards' },
+          )
+          destination.style.visibility = 'hidden'
+          loader.classList.add('landing')
+          document.body.classList.add('revealing')
+          flight.finished.then(() => {
+            destination.style.visibility = ''
+            loader.hidden = true
+          })
+        },
+        { once: true },
+      )
+    }
+  </script>
+  <section class="wrap hero">
+    <Field />
+    <div>
+      <div class="label">Est. 2026 · CET, Kerala</div>
+      <Headline />
+      <p>NeuraCET is the Applied AI Club of College of Engineering Trivandrum.</p>
+      <div class="actions">
+        <a class="button" href="/projects/">See our work ↗</a><a
+          class="button outline"
+          href="/teams/">Meet the teams</a
+        >
+      </div>
+    </div>
+    <Mark />
+  </section>
+  <div class="ticker" aria-hidden="true">
+    {
+      [1, 2, 3, 4].map(() => (
+        <span>
+          Think <b>✳</b> Build <b>✳</b> Ship <b>✳</b> Learn <b>✳</b> Repeat <b>✳</b>
+        </span>
+      ))
+    }
+  </div>
+  <section class="paper programme">
+    <div class="wrap block split">
+      <div><div class="label">NeuraCET × CGPU Student Wing</div><h2>AI Activators</h2></div>
+      <div>
+        <p>
+          A mentored, 20-week engineering programme for CET students, from Python fundamentals to a
+          working AI system.
+        </p><a class="button" href={portal}>Explore AI Activators ↗</a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap block"><h2>Selected work<em>.</em></h2><Projects preview /></section>
+  <Roadmap />
+  <section class="wrap block split">
+    <h2>{memberCount} members.<br /><em>Six teams.</em></h2><div>
+      <p>{recruitment.label}. Explore what each team does and meet the people behind it.</p><a
+        class="button"
+        href="/teams/">Explore teams ↗</a
+      >
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,107 @@
+<h1 aria-label="We Build AI Agents, Smart Systems, Real Solutions and The Future">
+  We Build<br />
+  <span class="line dynamic-line"
+    ><span class="type-target" data-words="AI Agents.|Smart Systems.|Real Solutions.|The Future."
+      ><span class="type-live">AI Agents.</span></span
+    ><span class="type-cursor" aria-hidden="true"></span></span
+  >
+</h1>
+<style>
+  .type-target {
+    color: var(--accent);
+    text-decoration: none;
+    -webkit-text-stroke: 4px var(--bg);
+    text-shadow: 6px 6px 0 var(--accent-2);
+    paint-order: stroke fill;
+  }
+
+  .type-cursor {
+    display: inline-block;
+    width: 0.07em;
+    height: 0.7em;
+    margin-left: 0.05em;
+    background: var(--text);
+    transform: translateY(0.08em);
+    animation: cursorBlink 720ms steps(2, jump-none) infinite;
+  }
+  @keyframes cursorBlink {
+    0%,
+    45% {
+      opacity: 1;
+    }
+    46%,
+    100% {
+      opacity: 0;
+    }
+  }
+  .dynamic-line {
+    display: flex;
+    align-items: center;
+    height: 0.98em;
+    white-space: nowrap;
+    position: relative;
+  }
+  .type-target {
+    font-style: normal;
+    letter-spacing: -0.065em;
+    text-shadow: 0.044em 0.044em var(--accent-2);
+    -webkit-text-stroke: 0.031em var(--bg);
+  }
+  .type-cursor {
+    font-size: var(--word-size, 1em);
+    height: 0.7em;
+    transform: none;
+    flex-shrink: 0;
+    margin-left: 0.09em;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .type-cursor {
+      display: none;
+    }
+  }
+</style>
+<script>
+  const typeTarget = document.querySelector<HTMLElement>('.type-target')!
+  const typeLive = typeTarget.querySelector('.type-live')!
+  const words = typeTarget.dataset.words!.split('|')
+  let wordIndex = 0
+  let charIndex = words[0].length
+  let isDeleting = false
+  const motion = matchMedia('(prefers-reduced-motion: reduce)')
+  const line = typeTarget.parentElement!
+  function fit() {
+    const text = typeLive.textContent
+    typeLive.textContent = words[wordIndex]
+    typeTarget.style.fontSize = '100%'
+    const scale = Math.min(1, (line.clientWidth * 0.96) / typeTarget.getBoundingClientRect().width)
+    typeTarget.style.fontSize = scale + 'em'
+    line.style.setProperty('--word-size', scale + 'em')
+    typeLive.textContent = text
+  }
+  new ResizeObserver(fit).observe(line)
+  document.fonts.ready.then(fit)
+  function typeLoop() {
+    if (motion.matches) {
+      typeLive.textContent = words[wordIndex]
+      return
+    }
+    const currentWord = words[wordIndex]
+    typeLive.textContent = currentWord.slice(0, charIndex)
+
+    if (!isDeleting && charIndex === currentWord.length) {
+      isDeleting = true
+      window.setTimeout(typeLoop, 1450)
+      return
+    }
+
+    if (isDeleting && charIndex === 0) {
+      isDeleting = false
+      wordIndex = (wordIndex + 1) % words.length
+      fit()
+    }
+
+    charIndex += isDeleting ? -1 : 1
+    window.setTimeout(typeLoop, isDeleting ? 34 : 68)
+  }
+  window.setTimeout(typeLoop, document.body.classList.contains('is-loaded') ? 900 : 3000)
+</script>

@@ -1,0 +1,75 @@
+<div class="cursor-dot" aria-hidden="true"></div>
+<style is:global>
+  .cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    width: 22px;
+    height: 22px;
+    pointer-events: none;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    background: #fff;
+    transform: translate(-50%, -50%);
+    transition:
+      width 160ms ease,
+      height 160ms ease,
+      background 160ms ease,
+      border-color 160ms ease;
+    mix-blend-mode: difference;
+  }
+
+  .cursor-dot.is-hovering {
+    width: 46px;
+    height: 46px;
+    background: transparent;
+    border-color: #fff;
+  }
+  .cursor-dot {
+    display: none;
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    body.tracking,
+    body.tracking * {
+      cursor: none !important;
+    }
+    .tracking .cursor-dot {
+      display: block;
+    }
+  }
+</style>
+<script>
+  const cursor = document.querySelector<HTMLElement>('.cursor-dot')!
+  const motion = matchMedia('(prefers-reduced-motion: reduce)')
+  function hide() {
+    document.body.classList.remove('tracking')
+  }
+  document.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse' || motion.matches) return hide()
+    document.body.classList.add('tracking')
+    cursor.style.translate = event.clientX + 'px ' + event.clientY + 'px'
+    cursor.classList.toggle(
+      'is-hovering',
+      !!(event.target as Element).closest('a, button, summary, .roadmap-step, .art, .mark'),
+    )
+  })
+  document.documentElement.addEventListener('pointerleave', hide)
+  window.addEventListener('blur', hide)
+  document.addEventListener('keydown', hide)
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        entry.target.classList.add('arrived')
+        observer.unobserve(entry.target)
+      }
+    },
+    { rootMargin: '0px 0px -4% 0px' },
+  )
+  document
+    .querySelectorAll(
+      '.project,.roadmap-header,.roadmap-step,.row,.people article,.split,.group,.teamTitle',
+    )
+    .forEach((item) => observer.observe(item))
+</script>

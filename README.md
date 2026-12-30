@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/branding/neuracet-mark-white.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/branding/neuracet-mark-black.svg" />
-    <img src="assets/branding/neuracet-mark-black.svg" alt="NeuraCET Logo" width="160" />
+    <source media="(prefers-color-scheme: dark)" srcset="public/assets/branding/neuracet-mark-white.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="public/assets/branding/neuracet-mark-black.svg" />
+    <img src="public/assets/branding/neuracet-mark-black.svg" alt="NeuraCET Logo" width="160" />
   </picture>
 </p>
 
@@ -27,9 +27,6 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/EST._2026-CET_Kerala-F7FF00?style=flat-square&labelColor=0b0b09" alt="Established 2026" />
-  <img src="https://img.shields.io/badge/Members-14-FF5A1F?style=flat-square&labelColor=0b0b09" alt="14 Members" />
-  <img src="https://img.shields.io/badge/Sub--Teams-4-F7FF00?style=flat-square&labelColor=0b0b09" alt="4 Sub-Teams" />
-  <img src="https://img.shields.io/badge/Projects-5+-FF5A1F?style=flat-square&labelColor=0b0b09" alt="5+ Projects" />
 </p>
 
 ---
@@ -62,55 +59,22 @@ We build agents, ship projects, contribute to open source, and push students fro
 
 ---
 
-## ⚡ Sub-Teams — Four Teams, One Nervous System
+## Teams and projects
 
-| # | Team | Focus | What They Do |
-|:-:|:-----|:------|:-------------|
-| 💻 | **Technical** | Build | LangChain, AI agents, open-source contributions — they ship. |
-| 📡 | **Outreach & Gemini** | Community | Campus Ambassador programs, events, community growth. |
-| 🎨 | **Design** | Identity | Visual identity that makes AI feel human. |
-| ✍️ | **Content Media** | Signal | Blogs, threads, and AI explainers that don't suck. |
+The technical teams are CET AI, AI Solutions and Competitive Coding. Events & Outreach, PR & Research and Media & Design support the club across campus.
 
----
+The project showcase covers AI Arena, RAG Assistant and the CET AI Assistant under development.
 
-## 🛠️ Projects — Built by the Club
+## Website development
 
-<table>
-  <tr>
-    <td align="center" width="20%">
-      <img src="assets/leafscan.png" alt="LeafScan" width="140" /><br />
-      <strong>🌿 LeafScan</strong><br />
-      <sub>Vision · Plant AI</sub><br />
-      <sub>Leaf image analysis tool that identifies leaf types and surfaces useful details.</sub>
-    </td>
-    <td align="center" width="20%">
-      <img src="assets/hydration-tracker.png" alt="Hydration Tracker" width="140" /><br />
-      <strong>💧 Hydration Tracker</strong><br />
-      <sub>Health · Habit</sub><br />
-      <sub>Habit tracker for daily water intake with quick adds, goals, and streaks.</sub>
-    </td>
-    <td align="center" width="20%">
-      <img src="assets/resume-critiquer.png" alt="Resume Critiquer" width="140" /><br />
-      <strong>📄 Resume Critiquer</strong><br />
-      <sub>AI Review · Resume</sub><br />
-      <sub>Entertainment-first resume roaster with sharp AI feedback.</sub>
-    </td>
-    <td align="center" width="20%">
-      <img src="assets/qr-code-generator.png" alt="QR Code Generator" width="140" /><br />
-      <strong>📱 QR Code Generator</strong><br />
-      <sub>Utility · Web</sub><br />
-      <sub>Simple utility that generates QR codes for any webpage link.</sub>
-    </td>
-    <td align="center" width="20%">
-      <img src="assets/auto-diagnostic-tool.png" alt="Auto Diagnostic Tool" width="140" /><br />
-      <strong>🔧 Auto Diagnostic Tool</strong><br />
-      <sub>Diagnostics · AI</sub><br />
-      <sub>AI vehicle diagnostic desk that identifies problems and estimates repair cost.</sub>
-    </td>
-  </tr>
-</table>
+Use Node 24 and run `npm ci`, then `npm run dev`. Run `npm run build` and `npm run preview` to check the generated static site.
 
----
+- Edit the roster, team leads, recruitment and programme links in `src/data/club.ts`.
+- Add a record with a unique URL-friendly ID in `src/data/projects.ts` to update both project listings.
+- Edit routes in `src/pages`, shared components in `src/components` and global CSS in `src/styles`.
+- Put static images in `public/assets`. Reference them from the site with `/assets/`.
+
+For GitHub Pages, select **GitHub Actions** as the publishing source in Settings → Pages. The Pages workflow builds and publishes `dist` on pushes to main.
 
 ## 🗺️ The Builder Roadmap
 
@@ -131,89 +95,9 @@ A practical path from curiosity to real AI systems:
 
 ---
 
-## 🏗️ Tech Stack — This Website
-
-This repository hosts the official **NeuraCET** website — a single-page, zero-dependency site built with:
-
-| Layer | Technology |
-|:------|:-----------|
-| **Structure** | Semantic HTML5 |
-| **Styling** | Vanilla CSS with custom properties (design tokens) |
-| **Animation** | CSS keyframes + JavaScript Canvas (neural network visualization) |
-| **Typography** | [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) · [Inter](https://fonts.google.com/specimen/Inter) · [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) |
-| **Hosting** | GitHub Pages |
-| **Dependencies** | **Zero.** Pure HTML, CSS, and vanilla JS. |
-
-### ✨ Design Highlights
-
-- 🌑 **Dark brutalist aesthetic** — Grid backgrounds, sharp borders, flat drop shadows
-- 🎯 **Custom cursor** with hover state transitions
-- 🧬 **Interactive neural field** — Real-time canvas animation responding to mouse movement
-- ⌨️ **Typewriter effect** in the hero section cycling through club identities
-- 📜 **Scroll-triggered reveals** via IntersectionObserver
-- 🎠 **Infinite marquee banners** with seamless looping
-- ♿ **Fully accessible** — ARIA labels, semantic HTML, `prefers-reduced-motion` support
-- 📱 **Responsive design** — Optimized for mobile, tablet, and desktop breakpoints
-
----
-
-## 👥 The Team
-
-<table>
-  <tr>
-    <th>💻 Technical</th>
-    <th>📡 Outreach & Gemini</th>
-    <th>🎨 Design</th>
-    <th>✍️ Content Media</th>
-  </tr>
-  <tr>
-    <td valign="top">
-      Kailas Chandran MS <sub>(IE)</sub><br />
-      S Kailas <sub>(EL)</sub><br />
-      Joseph Jayan <sub>(CS)</sub>
-    </td>
-    <td valign="top">
-      Akshay V Sarma <sub>(IE)</sub><br />
-      Anjana George <sub>(IE)</sub><br />
-      Nihal Naseem RA <sub>(ECE)</sub><br />
-      Nakul G <sub>(EL)</sub>
-    </td>
-    <td valign="top">
-      Arun Krishna U <sub>(ECE)</sub><br />
-      Madhav B <sub>(IE)</sub><br />
-      Nandhu Ramesh <sub>(EL)</sub><br />
-      Sreesanth T <sub>(ECE)</sub>
-    </td>
-    <td valign="top">
-      Vishnusree N <sub>(CS)</sub><br />
-      Amit A Chengode <sub>(CS)</sub><br />
-      Sanjay Harishankar <sub>(CS)</sub>
-    </td>
-  </tr>
-</table>
-
----
-
 ## 🌐 Live Site
 
 The website is live at **[neuracet.github.io](https://neuracet.github.io)**
-
----
-
-## 📁 Project Structure
-
-```
-NeuraCET.github.io/
-├── index.html                  # Entire site — HTML, CSS, and JS in one file
-├── assets/
-│   ├── branding/               # Cropped SVG club marks and favicon
-│   ├── leafscan.png            # Project screenshot
-│   ├── hydration-tracker.png   # Project screenshot
-│   ├── resume-critiquer.png    # Project screenshot
-│   ├── qr-code-generator.png  # Project screenshot
-│   └── auto-diagnostic-tool.png # Project screenshot
-└── README.md                   # You are here
-```
 
 ---
 

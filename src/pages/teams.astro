@@ -1,0 +1,247 @@
+---
+import Network from '../components/Network.astro'
+import Layout from '../components/Layout.astro'
+import { teams, leadership, committee } from '../data/club'
+---
+
+<Layout title="Teams" description="Meet the six NeuraCET teams and founding executive committee.">
+  <section class="wrap block">
+    <div class="teamTitle">
+      <h1>Our teams<em>.</em></h1><a class="textLink" href="#execom">Founding Execom ↓</a>
+    </div>
+    <div class="explorer" id="technical">
+      <Network />
+      <div class="panels" aria-live="polite">
+        {
+          teams.map((team) => (
+            <article id={team.id}>
+              <>
+                <div class="intro">
+                  <div class="label">{team.technical ? 'Technical' : 'Non-technical'}</div>
+
+                  <h2>{team.name}</h2>
+                </div>
+                <div>
+                  <p>{team.description}</p>
+
+                  <div class="label">{team.leads.length === 1 ? 'Lead' : 'Co-leads'}</div>
+                  <strong>{team.leads.join(' & ')}</strong>
+                  <div class="roster">
+                    <div class="label">Team</div>
+                    {team.members.length > 0 && (
+                      <details>
+                        <summary>Members ({team.members.length})</summary>
+                        <ul>
+                          {team.members.map((name) => (
+                            <li>{name}</li>
+                          ))}
+                        </ul>
+                      </details>
+                    )}
+                    {team.technical && <span>Recruitment coming soon</span>}
+                    {!team.technical && !team.members.length && (
+                      <span>{team.leads.join(' & ')}</span>
+                    )}
+                  </div>
+                  {team.id === 'cet-ai' && (
+                    <a class="projectLink textLink" href="/projects/#assistant">
+                      CET AI Assistant ↗
+                    </a>
+                  )}
+                </div>
+              </>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <section class="paper" id="execom">
+    <div class="wrap block">
+      <div class="label">Est. 2026 · The Neural Network</div><h2>Founding Execom.</h2>
+      <img
+        class="group"
+        src="/assets/neuracet-team-1280.webp"
+        srcset="/assets/neuracet-team-1280.webp 1280w, /assets/neuracet-team-2400.webp 2400w"
+        alt="NeuraCET founding committee"
+        loading="lazy"
+      />
+      {
+        [leadership, committee].map((group) => (
+          <div class:list={['people', { chiefs: group === leadership }]}>
+            {group.map(([name, role]) => (
+              <article>
+                <strong>{name}</strong>
+                <div>{role}</div>
+              </article>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</Layout>
+<script>
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.branches .node'))
+  const panel = document.querySelector<HTMLElement>('.panels')!
+  let resize: Animation | undefined
+  function selectTeam() {
+    const current = links.find((link) => link.getAttribute('aria-current') === 'true')
+    if (location.hash === '#execom' && current) return
+    const active = links.find((link) => link.hash === location.hash) ?? links[0]
+    const before = panel.getBoundingClientRect().height
+    resize?.cancel()
+    links.forEach((link) => {
+      const selected = link === active
+      link.setAttribute('aria-current', String(selected))
+      document.getElementById(link.hash.slice(1))!.hidden = !selected
+    })
+    if (current && active !== current && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const after = panel.getBoundingClientRect().height
+      resize = panel.animate([{ height: before + 'px' }, { height: after + 'px' }], {
+        duration: 300,
+        easing: 'cubic-bezier(.22,.75,.16,1)',
+      })
+    }
+  }
+  links.forEach((link) =>
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return
+      event.preventDefault()
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash)
+      selectTeam()
+      if (panel.getBoundingClientRect().top > innerHeight - 180)
+        document.querySelector('.explorer')!.scrollIntoView({ block: 'start' })
+    }),
+  )
+  selectTeam()
+  window.addEventListener('hashchange', selectTeam)
+</script>
+<style>
+  .teamTitle {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 44px;
+  }
+  .teamTitle h1 {
+    margin: 0;
+  }
+  .projectLink {
+    display: table;
+    margin-top: 26px;
+  }
+  .panels {
+    scroll-margin-top: 24px;
+  }
+  .panels article:not([hidden]) {
+    animation: enter 0.26s ease-out;
+  }
+  @keyframes enter {
+    from {
+      opacity: 0.6;
+      transform: translateY(8px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .panels article:not([hidden]) {
+      animation: none;
+    }
+  }
+  .panels article {
+    background: var(--text);
+    color: var(--bg);
+    padding: clamp(24px, 4vw, 64px);
+    box-shadow: 8px 8px var(--accent);
+    margin: 0 8px 12px 0;
+  }
+  .panels h2 {
+    font-size: clamp(40px, 5vw, 80px);
+  }
+  .panels p {
+    margin-bottom: 40px;
+  }
+  .roster {
+    border-top: 1px solid;
+    padding-top: 16px;
+    margin-top: 24px;
+  }
+  .roster .label {
+    margin-bottom: 6px;
+  }
+  summary {
+    cursor: pointer;
+    margin-bottom: 6px;
+  }
+  ul {
+    columns: 2;
+    padding: 0;
+    list-style: none;
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .group {
+    width: 100%;
+    display: block;
+    margin: 32px 0;
+  }
+  .people {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 24px;
+  }
+  .people article {
+    border-top: 1px solid;
+    padding: 22px 0;
+  }
+  .people strong {
+    font: 700 clamp(21px, 2vw, 32px) var(--display);
+    letter-spacing: -0.045em;
+  }
+  .people article div {
+    font-size: 15px;
+    margin-top: 5px;
+  }
+  .chiefs {
+    background: var(--bg);
+    color: var(--text);
+    padding: 0 24px;
+    margin-bottom: 24px;
+  }
+  .chiefs strong {
+    color: var(--accent);
+  }
+  @media (max-width: 760px) {
+    .teamTitle {
+      margin-bottom: 30px;
+    }
+    .people {
+      grid-template-columns: 1fr;
+    }
+    ul {
+      columns: 1;
+    }
+    .people article {
+      padding: 14px 0;
+    }
+  }
+  .intro h2 {
+    margin-bottom: 0.2em;
+  }
+  .panels p {
+    margin-bottom: 20px;
+  }
+  @media (min-width: 800px) {
+    .panels article:not([hidden]) {
+      display: grid;
+      grid-template-columns: 42% 1fr;
+      gap: 6%;
+      padding: 38px;
+    }
+    .panels h2 {
+      font-size: clamp(40px, 4vw, 72px);
+    }
+  }
+</style>

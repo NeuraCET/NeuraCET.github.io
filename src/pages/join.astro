@@ -1,0 +1,41 @@
+---
+import Layout from '../components/Layout.astro'
+import { community, portal, recruitment } from '../data/club'
+---
+
+<Layout
+  title="Join"
+  description="Join the NeuraCET student community and follow technical recruitment."
+>
+  <section class="wrap block">
+    <h1>Join NeuraCET<em>.</em></h1>
+    <article class="split row">
+      <h3>{recruitment.label}</h3><div>
+        <p>
+          Explore CET AI, AI Solutions and Competitive Coding. Follow the club community for
+          application dates and selection details.
+        </p>
+        <div class="actions">
+          <a class="button" href={community}>Join WhatsApp ↗</a><a
+            class="button outline"
+            href={recruitment.url}>Explore teams</a
+          >
+        </div>
+      </div>
+    </article>
+    <article class="split row">
+      <h3>Can I join from any branch?</h3><p>
+        Yes. The NeuraCET community is open to students across CET. Each recruitment announcement
+        will include the team’s requirements.
+      </p>
+    </article>
+    <article class="split row">
+      <h3>Looking for AI Activators?</h3><div>
+        <p>The engineering cohort has its own application process and schedule.</p><a
+          class="textLink"
+          href={portal}>Visit AI Activators ↗</a
+        >
+      </div>
+    </article>
+  </section>
+</Layout>

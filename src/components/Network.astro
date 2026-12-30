@@ -1,0 +1,258 @@
+---
+import { teams } from '../data/club'
+---
+
+<div class="branches">
+  <canvas aria-hidden="true"></canvas>
+  <a class="core" href="#execom" aria-label="View founding Execom">
+    <img src="/assets/branding/neuracet-mark-white.svg" alt="" />
+  </a>
+  {
+    [true, false].map((technical) => (
+      <section>
+        <div class="label">{technical ? 'Technical' : 'Non-technical'}</div>
+        {teams
+          .filter((team) => team.technical === technical)
+          .map((team) => (
+            <a class="node" href={'#' + team.id} aria-controls={team.id}>
+              <i aria-hidden="true" />
+              {team.name}
+            </a>
+          ))}
+      </section>
+    ))
+  }
+</div>
+<style>
+  .branches {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    isolation: isolate;
+    padding: 12px 0 44px;
+    background: radial-gradient(ellipse at center, #ff5a1f17, transparent 66%);
+  }
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+  }
+  section {
+    width: 27%;
+    display: grid;
+    grid-template-rows: auto repeat(3, 1fr);
+    gap: 14px;
+  }
+  .label {
+    margin: 0 0 4px;
+  }
+  section:last-child {
+    text-align: right;
+  }
+  .core {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    border-radius: 50%;
+    width: clamp(92px, 10vw, 150px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    background: #12110c;
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 45px #ff5a1f55;
+    transition: scale 0.3s;
+  }
+  .core:hover {
+    scale: 1.1;
+  }
+  .core img {
+    width: 61%;
+  }
+  .core:before,
+  .core:after {
+    content: '';
+    position: absolute;
+    inset: -12%;
+    border-radius: 50%;
+    border: 1px dashed #ff5a1fa0;
+    animation: orbit 30s linear infinite;
+  }
+  .core:after {
+    inset: -23%;
+    border: 2px dotted #f7ff0060;
+    animation-direction: reverse;
+  }
+  @keyframes orbit {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  .node {
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 16px 20px;
+    border: 1px solid #f7f2e84d;
+    background: #161611;
+    border-radius: 12px;
+    font: 700 clamp(18px, 1.75vw, 30px)/1.1 var(--display);
+    letter-spacing: -0.04em;
+    transition:
+      background 0.25s,
+      color 0.25s,
+      box-shadow 0.25s;
+  }
+  section:last-child .node {
+    justify-content: flex-end;
+  }
+  .node i {
+    position: absolute;
+    right: -6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 100%;
+    background: var(--accent);
+    box-shadow: 0 0 0 5px #ff5a1f25;
+  }
+  section:last-child i {
+    left: -6px;
+  }
+  .node:hover,
+  .node:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .node[aria-current='true'] {
+    color: var(--ink);
+    background: var(--accent);
+    box-shadow: 4px 4px var(--accent-2);
+  }
+  .node[aria-current='true'] i {
+    background: var(--accent-2);
+  }
+  @media (max-width: 760px) {
+    .branches {
+      padding: 110px 0 26px;
+    }
+    .core {
+      top: 46px;
+      width: 62px;
+    }
+    section {
+      width: 42%;
+      gap: 10px;
+    }
+    .node {
+      font-size: clamp(14px, 3.9vw, 20px);
+      padding: 9px;
+      min-height: 52px;
+    }
+    .label {
+      font-size: 10px;
+      letter-spacing: 0;
+    }
+    .node i {
+      width: 8px;
+      height: 8px;
+      right: -4px;
+    }
+    section:last-child i {
+      left: -4px;
+    }
+  }
+</style>
+<script>
+  const network = document.querySelector<HTMLElement>('.branches')!
+  const canvas = network.querySelector('canvas')!
+  const ctx = canvas.getContext('2d')!
+  const core = network.querySelector('.core')!
+  const motion = matchMedia('(prefers-reduced-motion: reduce)')
+  const nodes = Array.from(network.querySelectorAll('.node'))
+  let frame = 0,
+    visible = false
+  function layout() {
+    cancelAnimationFrame(frame)
+    if (!visible) return
+    const rect = network.getBoundingClientRect()
+    const ratio = Math.min(devicePixelRatio, 2)
+    canvas.width = rect.width * ratio
+    canvas.height = rect.height * ratio
+    ctx.scale(ratio, ratio)
+    function center(element: Element) {
+      const bounds = element.getBoundingClientRect()
+      return {
+        x: bounds.left + bounds.width / 2 - rect.left,
+        y: bounds.top + bounds.height / 2 - rect.top,
+      }
+    }
+    const origin = center(core)
+    const ends = nodes.map((node) => center(node.querySelector('i')!))
+    const small = matchMedia('(max-width:760px)').matches
+    function render(now: number) {
+      ctx.clearRect(0, 0, rect.width, rect.height)
+      const time = motion.matches ? 0 : now / 1000
+      ends.forEach((end, index) => {
+        const active = nodes[index].matches('[aria-current=true],:hover,:focus-visible')
+        const dx = end.x - origin.x,
+          dy = end.y - origin.y
+        const color = active ? '#f7ff00' : '#ff5a1f'
+        const progress = (time * (active ? 0.68 : 0.3) + index * 0.37) % 1
+        ctx.save()
+        ctx.translate(end.x, end.y)
+        ctx.strokeStyle = color
+        ctx.globalAlpha = (active ? 0.85 : 0.42) * (1 - progress)
+        ctx.beginPath()
+        ctx.arc(0, 0, 5 + progress * (small ? 14 : 26), 0, Math.PI * 2)
+        ctx.stroke()
+        ctx.restore()
+        ctx.strokeStyle = ctx.fillStyle = color
+        // Travel along the same cubic as the highlighted strand.
+        for (let strand = -4; strand <= 4; strand++) {
+          const drift = strand * (small ? 1.6 : 5) * Math.sin(time + index + strand * 0.21)
+          const ax = origin.x + dx * (small ? 0.2 : 0.62) + drift
+          const ay = origin.y + dy * (small ? 0.88 : 0.04) + drift
+          const bx = end.x - dx * (small ? 0.76 : 0.55)
+          const by = end.y + drift
+          ctx.globalAlpha = strand === 0 ? (active ? 1 : 0.65) : active ? 0.26 : 0.12
+          ctx.beginPath()
+          ctx.moveTo(origin.x, origin.y)
+          ctx.bezierCurveTo(ax, ay, bx, by, end.x, end.y)
+          ctx.stroke()
+          if (strand !== 0) continue
+          ctx.save()
+          ctx.shadowColor = color
+          ctx.shadowBlur = active ? 12 : 5
+          ctx.lineWidth = active ? 3 : 1.5
+          const length = Math.hypot(dx, dy) * 1.06
+          ctx.setLineDash([length * 0.15, length * 1.5])
+          ctx.lineDashOffset = length * (0.15 - progress)
+          ctx.stroke()
+          ctx.restore()
+          const t = progress
+          const u = 1 - t
+          const x = u ** 3 * origin.x + 3 * u * u * t * ax + 3 * u * t * t * bx + t ** 3 * end.x
+          const y = u ** 3 * origin.y + 3 * u * u * t * ay + 3 * u * t * t * by + t ** 3 * end.y
+          ctx.beginPath()
+          ctx.arc(x, y, active ? 4 : 2.5, 0, 2 * Math.PI)
+          ctx.fill()
+        }
+      })
+      if (!motion.matches) frame = requestAnimationFrame(render)
+    }
+    render(performance.now())
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting
+    layout()
+  }).observe(network)
+  new ResizeObserver(layout).observe(network)
+  motion.addEventListener('change', layout)
+  new MutationObserver(() => {
+    if (motion.matches) layout()
+  }).observe(network, { attributes: true, subtree: true, attributeFilter: ['aria-current'] })
+</script>

@@ -1,0 +1,175 @@
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  header {
+    view-transition-name: site-header;
+  }
+  nav a[aria-current]::after {
+    scale: 1;
+    view-transition-name: route-indicator;
+  }
+  ::view-transition-group(site-header),
+  ::view-transition-group(route-indicator) {
+    animation-duration: 0.38s;
+    animation-timing-function: cubic-bezier(0.2, 0.78, 0.2, 1);
+  }
+  ::view-transition-old(root) {
+    animation: leave 0.32s ease-in both;
+  }
+  ::view-transition-new(root) {
+    animation: enter-page 0.46s cubic-bezier(0.22, 0.75, 0.16, 1) both;
+    mix-blend-mode: normal;
+  }
+  @keyframes leave {
+    to {
+      opacity: 0.25;
+      transform: translateY(-16px) scale(0.985);
+    }
+  }
+  @keyframes enter-page {
+    from {
+      clip-path: polygon(0 0, 0 0, -15% 100%, 0 100%);
+      transform: translateX(22px);
+    }
+    to {
+      clip-path: polygon(0 0, 115% 0, 100% 100%, 0 100%);
+      transform: none;
+    }
+  }
+  #execom:target h2 {
+    animation: ink-in 0.7s 0.25s backwards;
+  }
+  @keyframes ink-in {
+    from {
+      opacity: 0.35;
+      translate: 0 16px;
+      text-shadow: 6px 5px var(--accent);
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+      text-shadow: 0 0 transparent;
+    }
+  }
+  .node {
+    transition:
+      color 0.22s,
+      background-color 0.22s,
+      box-shadow 0.22s;
+  }
+  .core:active {
+    scale: 0.94;
+  }
+  .project:target .art {
+    animation: focus-project 0.65s ease-out;
+  }
+  @keyframes focus-project {
+    from {
+      box-shadow: 14px 14px var(--accent-2);
+      translate: -5px -5px;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) {
+    animation-duration: 0s;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The flying mark is measured at its final size. Only its surrounding canvas scales. */
+  .hero {
+    --arrival: 0.14s;
+  }
+  .intro .hero {
+    --arrival: 0s;
+  }
+  .intro:not(.revealing) .hero :is(canvas, h1, .actions, div:first-of-type) {
+    animation-play-state: paused;
+  }
+  .hero canvas {
+    opacity: 0;
+  }
+  .hero .field.painted {
+    animation: constellation 1.35s ease-out var(--arrival) both;
+  }
+  .hero .mark canvas.painted {
+    animation: unfold 1.15s cubic-bezier(0.2, 0.72, 0.18, 1) var(--arrival) both;
+  }
+  .is-loaded .mark img {
+    animation: settle 0.78s cubic-bezier(0.18, 0.8, 0.28, 1) 0.26s backwards;
+  }
+  .hero > div:first-of-type {
+    animation: rise 0.72s cubic-bezier(0.2, 0.75, 0.2, 1) calc(var(--arrival) + 0.08s) backwards;
+  }
+  .hero .actions {
+    animation: rise 0.58s ease-out calc(var(--arrival) + 0.24s) backwards;
+  }
+  @keyframes constellation {
+    from {
+      opacity: 0;
+      scale: 1.055;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+  @keyframes unfold {
+    from {
+      opacity: 0;
+      transform: scale(0.48) rotate(-28deg);
+    }
+    65% {
+      opacity: 1;
+      transform: scale(1.03) rotate(2deg);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes settle {
+    from {
+      opacity: 0;
+      transform: scale(0.82);
+    }
+  }
+  .hero h1,
+  .panels article:not([hidden]) h2,
+  .roadmap-header.arrived h2,
+  .project.arrived h3,
+  .teamTitle h1,
+  .block > h1 {
+    animation: typeset 0.72s cubic-bezier(0.2, 0.78, 0.2, 1) backwards;
+  }
+  .hero h1 {
+    animation-delay: calc(var(--arrival) + 0.08s);
+  }
+  .panels article:not([hidden]) h2 {
+    animation-duration: 0.36s;
+  }
+  @keyframes typeset {
+    from {
+      opacity: 0;
+      clip-path: inset(0 -12% 100% -12%);
+      transform: translateY(12px) skewY(2deg);
+    }
+    to {
+      opacity: 1;
+      clip-path: inset(-18% -12% -24% -12%);
+      transform: none;
+    }
+  }
+  ::view-transition-old(root) {
+    animation-duration: 0.44s;
+  }
+  ::view-transition-new(root) {
+    animation-duration: 0.5s;
+  }
+}
