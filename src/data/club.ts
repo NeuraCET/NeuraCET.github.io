@@ -24,7 +24,7 @@ export const teams = [
     technical: true,
     description:
       'Join a small project group to solve a real problem with AI. Interview the people facing it, build a prototype and test it with them.',
-    leads: ['Nandhu Ramesh'],
+    leads: ['Nakul G'],
     members: [amit],
   },
   {
@@ -98,7 +98,7 @@ export const committee = [
   ),
   [amit, 'Content Lead'],
   ['Aavani S', 'Student Relations & Operations'],
-  ['Nakul G', 'BD & Strategy'],
+  ['Nandhu Ramesh', 'Community Programs Lead'],
   ['Sanjay H', 'Documentation'],
 ]
 export const memberCount = new Set([
