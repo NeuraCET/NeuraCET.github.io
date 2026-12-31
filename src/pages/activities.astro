@@ -1,0 +1,212 @@
+---
+import PageTitle from '../components/PageTitle.astro'
+import Layout from '../components/Layout.astro'
+import { portal } from '../data/club'
+const phases = [
+  [
+    'Engineering foundations',
+    'Write a Python project, track changes in Git and connect to an API.',
+  ],
+  ['Machine learning', 'Train a model and measure how it performs on unseen examples.'],
+  ['Large language models', 'Explore how prompts and context shape a model’s response.'],
+  ['Retrieval', 'Find relevant passages and use them to ground an answer.'],
+  ['AI agents', 'Connect a model to tools and follow the sequence of actions it takes.'],
+  ['Evaluation', 'Build test cases and compare the quality of different responses.'],
+  ['Production', 'Package an application and prepare it for deployment.'],
+  ['System design', 'Fit retrieval, inference and evaluation into a complete application.'],
+]
+---
+
+<Layout title="Activities" description="NeuraCET programmes and campus demonstrations at CET.">
+  <section class="wrap block">
+    <PageTitle title="Activities" />
+    <article class="split row">
+      <h2>AI Activators</h2><div>
+        <p>
+          NeuraCET and the CGPU Student Wing run a 20-week applied AI engineering cohort for CET
+          students. Explore the eight phases, weekly labs and independent capstone.
+        </p><a class="button" href={portal} target="_blank" rel="noopener noreferrer">Programme portal ↗</a>
+      </div>
+    </article>
+
+    <div class="course">
+      <div><div class="label">16 guided weeks</div><h2>Inside the<br />programme.</h2></div>
+      <div>
+        {
+          phases.map(([title, copy], index) => (
+            <details name="phase" open={index === 0}>
+              <>
+                <summary>
+                  <span>0{index + 1}</span>
+                  {title}
+                </summary>
+                <p>{copy}</p>
+              </>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+    <div class="cap">
+      <div class="label">Final four weeks</div><h3>Capstone & demo day</h3><p>
+        Build an independent AI system, evaluate its performance and defend your engineering
+        decisions in a live demonstration.
+      </p>
+    </div>
+  </section>
+  <section class="paper">
+    <div class="wrap block">
+      <div class="label">On campus · Exhibitions</div>
+      <h2>Drishti ’26</h2>
+      <div class="exhibits">
+        <article>
+          <div class="voices" aria-hidden="true">
+            {Array.from({length:48},(_,i) => (
+              <i style={ '--bar:' + (10 + 75 * Math.sin(i * .32) ** 2) + '%;--beat:' + (-i * .095) + 's' }></i>
+            ))}
+          </div>
+          <h3>Take a side.</h3><p>
+            Visitors chose a topic for AI Arena. Gemma and Qwen took opposite positions and debated
+            aloud for three rounds, each with its own voice.
+          </p><a class="textLink" href="/projects/#arena">Behind AI Arena ↗</a>
+        </article>
+        <article>
+          <div class="searching" aria-hidden="true">
+            {Array.from({length:5},(_,i) => <i style={'--scan:' + i * .44 + 's'}></i>)}
+          </div>
+          <h3>Ask the documents.</h3><p>
+            At the second exhibit, visitors tried a chatbot that searches for relevant passages
+            before it writes a reply. The demo showed how retrieval gives a language model context
+            for a question.
+          </p><a class="textLink" href="/projects/#rag">Explore RAG Assistant ↗</a>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="wrap block split">
+    <h2>Get involved<em>.</em></h2><div>
+      <p>
+        Follow the club community for workshop announcements, demonstrations and recruitment dates.
+      </p><a class="button" href="/join/">Join NeuraCET ↗</a>
+    </div>
+  </section>
+</Layout>
+<style>
+  .course,
+  .exhibits {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+  .course {
+    margin: 32px 0;
+    border-top: 1px solid #ffffff45;
+    padding-top: 46px;
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font: 600 clamp(18px, 2vw, 28px) var(--display);
+    padding: 18px 8px 18px 0;
+    border-bottom: 1px solid #ffffff45;
+    cursor: pointer;
+  }
+  summary:after {
+    content: '+';
+    line-height: 1;
+    margin-left: auto;
+    transition: rotate 0.3s;
+  }
+  details[open] summary:after {
+    rotate: 45deg;
+  }
+  summary span {
+    font: 14px var(--mono);
+    color: var(--accent);
+  }
+  summary:hover,
+  details[open] summary {
+    color: var(--accent-2);
+  }
+  details p {
+    margin: 16px 0;
+    animation: rise 0.35s ease-out;
+  }
+  .cap,
+  .exhibits article {
+    padding: clamp(20px, 4vw, 50px);
+    border-radius: 20px;
+    background: var(--accent);
+    color: var(--ink);
+    box-shadow: 7px 7px var(--accent-2);
+  }
+  .cap {
+    background:
+      repeating-radial-gradient(circle at 100% 100%, transparent 0 12px, #0002 13px 14px),
+      var(--accent);
+  }
+  .cap .label {
+    color: var(--ink);
+  }
+  .cap .label:before {
+    background: currentColor;
+  }
+  .cap p {
+    margin: 0;
+  }
+  .exhibits article {
+    background: var(--ink);
+    color: var(--text);
+    box-shadow: 7px 7px var(--accent);
+    transition: transform 0.3s;
+  }
+  .exhibits article:hover {
+    transform: translateY(-7px);
+  }
+  .exhibits article:last-child {
+    background: var(--accent-2);
+    color: var(--ink);
+    box-shadow: 7px 7px var(--ink);
+  }
+  @media (max-width: 760px) {
+    .course,
+    .exhibits {
+      grid-template-columns: 100%;
+      gap: 24px;
+    }
+  }
+
+  .voices, .searching {
+    display:flex;
+    align-items:center;
+    gap:1%;
+    height:clamp(64px,7vw,108px);
+    margin-bottom:32px;
+  }
+  .voices i {
+    flex:1;
+    height:var(--bar);
+    background:var(--accent);
+    border-radius:12px;
+  }
+  .voices i:nth-child(n+25) {background:var(--accent-2)}
+  .searching {gap:4%; justify-content:center}
+  .searching i {
+    height:78%;
+    aspect-ratio:.78;
+    border:2px solid;
+    background:repeating-linear-gradient(currentColor 0 2px,transparent 2px 20%) center / 65% 60% no-repeat;
+    transform:skewY(-8deg);
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    .voices i {animation:debate .85s var(--beat) ease-in-out infinite alternate}
+    .voices i:nth-child(n+25) {animation-direction:alternate-reverse}
+    @keyframes debate {from{scale:1 .2}to{scale:1 1.12}}
+    .searching i {animation:retrieve 3s var(--scan) ease-in-out infinite}
+    @keyframes retrieve {
+      0%,38%,100% {translate:0 0}
+      17% {translate:0 -12%;background-color:var(--accent);box-shadow:4px 4px var(--ink)}
+    }
+  }
+</style>

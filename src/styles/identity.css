@@ -1,0 +1,281 @@
+:root {
+  --ink: var(--bg);
+  --surface: #f3efe2;
+  --border-strong: var(--text);
+}
+::selection {
+  background: var(--accent-2);
+  color: var(--bg);
+}
+.hero {
+  isolation: isolate;
+  position: relative;
+}
+.hero > div:first-of-type {
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+.hero::before,
+main:not(:has(.hero))::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 80% 45%, #ff5a1f21, transparent 53%),
+    linear-gradient(90deg, #f7f2e80b 1px, transparent 1px),
+    linear-gradient(#f7f2e80b 1px, transparent 1px);
+  background-size:
+    auto,
+    64px 64px,
+    64px 64px;
+  mask-image: linear-gradient(180deg, black 35%, transparent);
+}
+.hero::before {
+  inset: 0 -15vw;
+}
+main:not(:has(.hero)) {
+  position: relative;
+  isolation: isolate;
+}
+main:not(:has(.hero))::before {
+  height: 740px;
+}
+.hero .label,
+.branches .label {
+  color: var(--accent-2);
+}
+.brand img {
+  transition: rotate 0.4s;
+}
+.brand:hover img {
+  rotate: -12deg;
+}
+nav a {
+  position: relative;
+}
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent-2);
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale 0.22s;
+}
+nav a:hover::after {
+  scale: 1;
+}
+.button {
+  border-radius: 8px;
+  font-weight: 700;
+}
+.button:not(.outline) {
+  box-shadow: 4px 4px var(--text);
+}
+.paper .button:not(.outline) {
+  box-shadow: 4px 4px var(--bg);
+}
+.button:not(.outline):hover {
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+  box-shadow: 6px 6px var(--accent);
+}
+.button:active {
+  translate: 3px 3px;
+}
+.ticker {
+  background: var(--accent-2);
+  border-block: 2px solid var(--bg);
+}
+.ticker b {
+  color: var(--bg);
+}
+.programme {
+  background:
+    radial-gradient(#0b0b0920 0.9px, transparent 1px) 0 0/12px 12px,
+    var(--surface);
+}
+.programme h2 {
+  display: table;
+  background: var(--accent);
+  padding: 0.06em 0.18em 0.12em;
+  rotate: -2deg;
+  box-shadow: 6px 6px var(--bg);
+  margin: 24px 0 12px;
+}
+.block > h1,
+.teamTitle h1 {
+  text-shadow: 0.04em 0.04em var(--accent);
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.026em var(--bg);
+}
+.project .art,
+.group {
+  border-radius: 20px;
+  border: 2px solid var(--text);
+  box-shadow: 6px 6px var(--accent);
+}
+.group {
+  border-color: var(--bg);
+}
+.project .art {
+  transition:
+    rotate 0.28s,
+    box-shadow 0.28s;
+}
+.project:hover .art {
+  rotate: -1deg;
+  box-shadow: 8px 8px var(--accent-2);
+}
+.project .pages i {
+  transition: translate 0.42s;
+}
+.project:hover .pages i:first-child {
+  translate: -28% -12%;
+}
+.project:hover .pages i:last-child {
+  translate: 28% 12%;
+}
+.project .art img {
+  transition:
+    scale 0.4s,
+    rotate 0.4s;
+}
+.project:hover .art img {
+  scale: 1.2;
+  rotate: 6deg;
+}
+.people article {
+  transition: padding-left 0.24s;
+}
+.people article:hover {
+  padding-left: 8px;
+}
+.panels article {
+  border-radius: 16px;
+}
+.panels details[open] ul {
+  animation: rise 0.3s ease-out;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arrived {
+    animation: rise 0.64s cubic-bezier(0.17, 0.76, 0.23, 1) backwards;
+  }
+  .roadmap-step.arrived:nth-child(2) {
+    animation-delay: 0.09s;
+  }
+  .roadmap-step.arrived:nth-child(3) {
+    animation-delay: 0.18s;
+  }
+  .ticker b {
+    animation: spin 8s linear infinite;
+  }
+  .branches a[aria-current='true']::after {
+    animation: signal 2.2s infinite;
+  }
+  nav.open {
+    animation: rise 0.25s ease-out;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+@keyframes signal {
+  50% {
+    box-shadow: 0 0 0 9px #ff5a1f18;
+  }
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes sound {
+  to {
+    scale: 1 0.36;
+  }
+}
+@media (max-width: 760px) {
+  .programme h2 {
+    font-size: clamp(32px, 10vw, 56px);
+  }
+  .hero h1 {
+    margin-bottom: 24px;
+  }
+  .hero::before {
+    background-position: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .course,
+  .cap,
+  .exhibits article {
+    animation: rise 0.65s ease-out backwards;
+  }
+  @keyframes connect {
+    from {
+      opacity: 0;
+      filter: brightness(3);
+    }
+  }
+  .branches .node {
+    animation: connect 0.48s ease-out backwards;
+  }
+  .branches .node:nth-child(3) {
+    animation-delay: 0.1s;
+  }
+  .branches .node:nth-child(4) {
+    animation-delay: 0.2s;
+  }
+  .people article strong {
+    display: inline-block;
+    transition: transform 0.25s;
+  }
+  .people article:hover strong {
+    transform: translateY(-3px);
+  }
+  .textLink {
+    transition:
+      box-shadow 0.26s,
+      color 0.26s;
+  }
+  .textLink:hover {
+    box-shadow: inset 0 -2em var(--accent);
+    color: var(--ink);
+  }
+  @supports (animation-timeline: view()) {
+    .course,
+    .cap,
+    .exhibits article,
+    .project .art,
+    .group,
+    .people article {
+      animation: rise linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 32%;
+    }
+  }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  a.magnetic {
+    transition: translate .52s cubic-bezier(.18,1.6,.32,1), background .22s, box-shadow .22s, color .22s;
+  }
+  a.magnetic:hover {transition-duration:.16s}
+}

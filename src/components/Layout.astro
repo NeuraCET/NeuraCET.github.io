@@ -1,0 +1,104 @@
+---
+import '../styles/site.css'
+import '../styles/identity.css'
+import '../styles/transitions.css'
+import Motion from './Motion.astro'
+import Backdrop from './Backdrop.astro'
+import { portal, community } from '../data/club'
+const { title, description } = Astro.props
+const links = [
+  ['Home', '/'],
+  ['Projects', '/projects/'],
+  ['Teams', '/teams/'],
+  ['Activities', '/activities/'],
+  ['AI Activators ↗', portal],
+]
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | NeuraCET</title>
+    <meta name="description" content={description} />
+    <script type="speculationrules" is:inline>
+      { "prefetch": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }] }
+    </script>
+    <link rel="icon" href="/assets/branding/neuracet-favicon.svg" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <script is:inline>
+      try {
+        const firstVisit = !sessionStorage.getItem('neuraIntro')
+        sessionStorage.setItem('neuraIntro', 'seen')
+        if (
+          firstVisit &&
+          location.pathname === '/' &&
+          !location.hash &&
+          !matchMedia('(prefers-reduced-motion: reduce)').matches
+        ) {
+          document.body.classList.add('intro')
+        }
+      } catch {}
+      if (!document.body.classList.contains('intro')) document.body.classList.add('is-loaded')
+    </script>
+    <Motion />
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="/"
+          ><img
+            src="/assets/branding/neuracet-mark-white.svg"
+            alt=""
+            width="48"
+            height="33"
+          />NeuraCET</a
+        >
+        <nav id="nav">
+          {
+            links.map(([label, url]) => (
+              <a href={url} target={url === portal ? "_blank" : undefined} rel={url === portal ? "noopener noreferrer" : undefined} aria-current={Astro.url.pathname === url ? 'page' : undefined}>
+                {label}
+              </a>
+            ))
+          }
+        </nav>
+        <a class="button" href="/join/">Join Us ↗</a>
+        <button id="menu" aria-controls="nav" aria-expanded="false">Menu</button>
+      </div>
+    </header>
+    <main>{Astro.url.pathname !== '/' && <Backdrop />}<slot /></main>
+    <footer class="wrap">
+      <strong>NeuraCET</strong>
+      <a href={community} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a href="https://www.instagram.com/neuracet/" target="_blank" rel="noopener noreferrer">Instagram ↗</a
+      >
+      <a href="https://github.com/NeuraCET/" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a
+        href="https://www.linkedin.com/in/neuracet/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a
+      >
+      <a href="mailto:neuracet26@gmail.com">neuracet26@gmail.com</a>
+    </footer>
+    <script>
+      const menu = document.querySelector('#menu')!
+      function toggle(open: boolean) {
+        menu.setAttribute('aria-expanded', String(open))
+        menu.textContent = open ? 'Close' : 'Menu'
+        document.querySelector('#nav')!.classList.toggle('open', open)
+      }
+      menu.addEventListener('click', () => toggle(menu.getAttribute('aria-expanded') !== 'true'))
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+          toggle(false)
+          ;(menu as HTMLElement).focus()
+        }
+      })
+      document.addEventListener('click', (event) => {
+        if (!menu.contains(event.target as Node)) toggle(false)
+      })
+    </script>
+  </body>
+</html>

@@ -1,0 +1,349 @@
+---
+import Diagram from './Diagram.astro'
+---
+<section class="section roadmap" id="roadmap" aria-labelledby="roadmap-heading">
+  <div class="wrap block">
+    <div class="roadmap-header reveal">
+      <div>
+        <div class="label">How we work</div>
+        <h2 class="section-title" id="roadmap-heading">The builder roadmap<em>.</em></h2>
+      </div>
+      <p class="section-kicker">A practical path from curiosity to real AI systems.</p>
+    </div>
+
+    <div class="roadmap-track">
+      <article class="roadmap-step reveal">
+        <div class="roadmap-meta"><span>01 / Learn</span><span>Start</span></div>
+        <Diagram step={1} />
+        <div class="roadmap-number" aria-hidden="true">01</div>
+        <div>
+          <h3>Learn</h3>
+          <p>Learn AI/ML fundamentals and build basic apps and webpages using AI tools.</p>
+        </div>
+      </article>
+
+      <article class="roadmap-step reveal">
+        <div class="roadmap-meta"><span>02 / Build</span><span>Ship</span></div>
+        <Diagram step={2} />
+        <div class="roadmap-number" aria-hidden="true">02</div>
+        <div>
+          <h3>Build</h3>
+          <p>
+            Build AI agents, compete in hackathons, and ship AI software to solve real-world
+            problems.
+          </p>
+        </div>
+      </article>
+
+      <article class="roadmap-step reveal">
+        <div class="roadmap-meta"><span>03 / Scale</span><span>Launch</span></div>
+        <Diagram step={3} />
+        <div class="roadmap-number" aria-hidden="true">03</div>
+        <div>
+          <h3>Scale</h3>
+          <p>Learn advanced AI/ML, LLM fine-tuning, and build CET's very own AI assistant.</p>
+        </div>
+      </article>
+    </div>
+    <a class="textLink" href="/activities/">Club activities ↗</a>
+  </div>
+</section>
+<style>
+  .roadmap {
+    overflow: hidden;
+    background:
+      linear-gradient(90deg, rgba(247, 242, 232, 0.05) 1px, transparent 1px),
+      linear-gradient(rgba(247, 242, 232, 0.05) 1px, transparent 1px), var(--bg);
+    background-size: 64px 64px;
+  }
+
+  .roadmap-header {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 28px;
+    margin-bottom: clamp(34px, 6vw, 72px);
+  }
+
+  .roadmap-track {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(18px, 2.2vw, 28px);
+    align-items: center;
+    padding: 10px 0 30px;
+  }
+
+  .roadmap-track::before {
+    content: '';
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    top: 46%;
+    z-index: 0;
+    height: 3px;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 90, 31, 0.82),
+      var(--accent-2),
+      rgba(247, 255, 0, 0.72)
+    );
+    opacity: 0.9;
+    pointer-events: none;
+  }
+
+  .roadmap-step {
+    position: relative;
+    z-index: 1;
+    min-height: clamp(370px, 33vw, 430px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 26px;
+    overflow: hidden;
+    padding: clamp(24px, 2.7vw, 34px);
+    border: 2px solid var(--border-strong);
+    border-radius: 24px;
+    background: var(--surface);
+    color: var(--ink);
+    isolation: isolate;
+    transition:
+      transform 170ms ease,
+      box-shadow 170ms ease,
+      background 170ms ease;
+  }
+
+  .roadmap-step::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(rgba(11, 11, 9, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(11, 11, 9, 0.08) 1px, transparent 1px);
+    background-size: 27px 27px;
+  }
+
+  .roadmap-step::after {
+    content: none;
+  }
+
+  .roadmap-step:nth-child(1) {
+    background: #f3efe2;
+    box-shadow: none;
+  }
+
+  .roadmap-step:nth-child(2) {
+    color: var(--ink);
+    border-color: var(--border-strong);
+    background:
+      linear-gradient(
+        135deg,
+        rgba(247, 255, 0, 0.48) 0%,
+        rgba(247, 255, 0, 0.16) 28%,
+        rgba(255, 90, 31, 0.72) 100%
+      ),
+      #ffe2a3;
+    box-shadow: 12px 12px 0 rgba(182, 204, 0, 0.9);
+    transform: translateY(34px);
+  }
+
+  .roadmap-step:nth-child(2)::before {
+    background-image:
+      linear-gradient(rgba(11, 11, 9, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(11, 11, 9, 0.1) 1px, transparent 1px);
+  }
+
+  .roadmap-step:nth-child(3)::before {
+    background-image:
+      linear-gradient(rgba(247, 242, 232, 0.12) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(247, 242, 232, 0.12) 1px, transparent 1px);
+  }
+
+  .roadmap-step:nth-child(3) {
+    color: var(--text);
+    border-color: var(--accent-2);
+    background:
+      linear-gradient(100deg, rgba(247, 255, 0, 0.05) 0%, rgba(255, 90, 31, 0.26) 100%), #11110f;
+    box-shadow:
+      9px 9px 0 var(--accent-2),
+      18px 18px 0 rgba(247, 255, 0, 0.98);
+    transform: translateY(-8px);
+  }
+
+  .roadmap-step:hover {
+    transform: translate(-5px, -5px);
+    box-shadow: 8px 8px 0 var(--accent);
+  }
+
+  .roadmap-step:nth-child(2):hover {
+    transform: translate(-5px, 29px);
+    box-shadow: 14px 14px 0 rgba(182, 204, 0, 0.95);
+  }
+
+  .roadmap-step:nth-child(3):hover {
+    transform: translate(-5px, -13px);
+    box-shadow:
+      10px 10px 0 var(--accent-2),
+      20px 20px 0 rgba(247, 255, 0, 0.98);
+  }
+
+  .roadmap-meta {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    color: rgba(11, 11, 9, 0.62);
+    font-family: var(--mono);
+    font-size: clamp(0.72rem, 0.9vw, 0.82rem);
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .roadmap-number {
+    font-family: var(--display);
+    font-size: clamp(6rem, 11vw, 11rem);
+    font-weight: 800;
+    line-height: 0.68;
+    letter-spacing: -0.13em;
+  }
+
+  .roadmap-step:nth-child(3) .roadmap-meta,
+  .roadmap-step:nth-child(3) p {
+    color: rgba(247, 242, 232, 0.76);
+  }
+
+  .roadmap-step:nth-child(2) .roadmap-meta,
+  .roadmap-step:nth-child(2) p {
+    color: rgba(11, 11, 9, 0.68);
+  }
+
+  .roadmap-step:nth-child(2) .roadmap-number {
+    color: var(--ink);
+  }
+
+  .roadmap-step:nth-child(3) .roadmap-number {
+    color: var(--accent);
+    text-shadow: 6px 6px 0 var(--accent-2);
+  }
+
+  .roadmap-step:nth-child(3) h3 {
+    text-shadow: 3px 3px 0 rgba(247, 242, 232, 0.18);
+  }
+
+  .roadmap-step h3 {
+    margin: 0 0 18px;
+    font-family: var(--display);
+    font-size: clamp(3rem, 5vw, 5.3rem);
+    line-height: 0.78;
+    letter-spacing: -0.095em;
+    text-transform: uppercase;
+  }
+
+  .roadmap-step p {
+    margin: 0;
+    color: rgba(11, 11, 9, 0.7);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.55;
+  }
+
+  .roadmap-header h2 {
+    margin: 0;
+  }
+  .section-kicker {
+    max-width: 28ch;
+    margin: 0;
+  }
+  .roadmap-track {
+    margin-bottom: 42px;
+  }
+  .roadmap-step p {
+    opacity: 1;
+  }
+  @media (max-width: 960px) {
+    .roadmap-header {
+      display: grid;
+      gap: 15px;
+    }
+    .roadmap-track {
+      grid-template-columns: 1fr;
+    }
+
+    .roadmap-step:nth-child(2),
+    .roadmap-step:nth-child(3) {
+      transform: none;
+    }
+
+    .roadmap-track::before {
+      top: 0;
+      bottom: 0;
+      left: 38px;
+      right: auto;
+      width: 2px;
+      height: auto;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2), var(--text));
+    }
+
+    .roadmap-step:nth-child(2):hover {
+      transform: translate(-5px, -5px);
+    }
+
+    .roadmap-step:nth-child(3):hover {
+      transform: translate(-5px, -5px);
+    }
+    .roadmap-step {
+      min-height: 340px;
+    }
+    .roadmap-track {
+      gap: 32px;
+      margin-bottom: 12px;
+    }
+  }
+
+  .roadmap-step {container-type:inline-size}
+  .roadmap-number {font-size:min(48cqw, 11rem)}
+  .roadmap-step:nth-child(1) {--angle:-9deg; --shift:-12%; --delay:0s}
+  .roadmap-step:nth-child(2) {--angle:5deg; --shift:0%; --delay:.13s}
+  .roadmap-step:nth-child(3) {--angle:10deg; --shift:12%; --delay:.26s}
+  @media(prefers-reduced-motion:no-preference) {
+    .roadmap-track .roadmap-step.arrived {
+      animation:deal .85s cubic-bezier(.18,.85,.23,1.08) var(--delay) backwards;
+    }
+    .arrived .roadmap-number {animation:print .65s ease-out calc(.16s + var(--delay)) backwards}
+    .arrived h3 {animation:print .55s ease-out calc(.3s + var(--delay)) backwards}
+    .roadmap-track:has(.arrived)::before {
+      transform-origin:left top;
+      animation:connect 1.2s .15s ease-in-out backwards;
+    }
+    @keyframes deal {
+      from {translate:var(--shift) 90px;rotate:var(--angle);opacity:0;scale:.86}
+    }
+    @keyframes print {
+      from {clip-path:inset(-30% 110% -30% -10%);translate:-12px 0}
+      to {clip-path:inset(-30% -15% -30% -10%)}
+    }
+    @keyframes connect {from{scale:0 1}}
+    @supports (animation-timeline:view()) {
+      .roadmap-track {view-timeline:--track}
+      .roadmap-track:has(.arrived)::before {
+        animation:connect linear both;
+        animation-timeline:--track;
+        animation-range:entry 5% cover 60%;
+      }
+      .roadmap-step::before {
+        animation:slide-grid linear both;
+        animation-timeline:view();
+      }
+      @keyframes slide-grid {to{background-position:54px 108px}}
+    }
+    @media(max-width:960px) {
+      .roadmap-track .roadmap-step.arrived {animation-delay:0s}
+      @keyframes connect {from{scale:1 0}}
+      .roadmap-track:has(.arrived)::before {animation-range:entry 5% cover 85%}
+    }
+  }
+</style>

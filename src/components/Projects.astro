@@ -1,0 +1,86 @@
+---
+import Arena from './Arena.astro'
+import { projects } from '../data/projects'
+const { preview } = Astro.props
+---
+
+{
+  projects.map((project) => (
+    <article class:list={['project', {featured: !preview && project.id === 'arena'}]} id={project.id}>
+      {project.id === 'arena' ? <Arena preview={preview}/> : <div class:list={['art', project.id]} aria-hidden="true">
+        {project.id === 'rag' ? (
+          <div class="pages">
+            <i />
+            <i />
+            <i />
+          </div>
+        ) : (
+          <img src="/assets/branding/neuracet-mark-white.svg" alt="" />
+        )}
+      </div>}
+      <div>
+        <div class="label">{project.status}</div>
+        <>
+          <h3>{project.name}</h3>
+          <p>{project.summary}</p>
+        </>
+        {preview ? (
+          <a class="textLink" href={'/projects/#' + project.id}>
+            Explore project ↗
+          </a>
+        ) : (
+          <p>{project.detail}</p>
+        )}
+      </div>
+    </article>
+  ))
+}
+<style>
+  .project {
+    display: grid;
+    grid-template-columns: 42% 1fr;
+    align-items: center;
+    gap: 6%;
+    padding: 40px 0;
+    border-top: 1px solid #ffffff40;
+  }
+  .art {
+    aspect-ratio: 1.85;
+    display: grid;
+    place-items: center;
+    background: #22221f;
+    overflow: hidden;
+  }
+  @media (min-width: 761px) {
+    .featured { grid-template-columns: 57% 1fr; gap: 5%; }
+  }
+  .rag {
+    background: var(--text);
+  }
+  .pages {
+    display: flex;
+    width: 55%;
+    height: 58%;
+    transform: skewY(-12deg);
+  }
+  .pages i {
+    width: 50%;
+    margin-right: -22%;
+    background: repeating-linear-gradient(black 0 2%, transparent 2% 11%) center/68% 60% no-repeat
+      var(--text);
+    border: 2px solid black;
+  }
+  .pages i:last-child {
+    background-color: var(--accent);
+  }
+  .art img {
+    width: 36%;
+    filter: drop-shadow(5px 5px var(--accent));
+  }
+  @media (max-width: 760px) {
+    .project {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+</style>

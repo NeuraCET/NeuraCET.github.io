@@ -1,0 +1,145 @@
+<div class="cursor-dot" aria-hidden="true"></div>
+<style is:global>
+  .cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    width: 22px;
+    height: 22px;
+    pointer-events: none;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    background: #fff;
+    transform: translate(-50%, -50%);
+    transition:
+      width 160ms ease,
+      height 160ms ease,
+      background 160ms ease,
+      border-color 160ms ease;
+    mix-blend-mode: difference;
+  }
+
+  .cursor-dot.is-hovering {
+    width: 46px;
+    height: 46px;
+    background: transparent;
+    border-color: #fff;
+  }
+  .cursor-dot {
+    display: none;
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    body.tracking,
+    body.tracking * {
+      cursor: none !important;
+    }
+    .tracking .cursor-dot {
+      display: block;
+    }
+  }
+</style>
+<script>
+  import { portal } from '../data/club'
+  const cursor = document.querySelector<HTMLElement>('.cursor-dot')!
+  const motion = matchMedia('(prefers-reduced-motion: reduce)')
+  const magnets = Array.from(document.links).filter(link =>
+    link.pathname === '/join/' || link.href === new URL(portal).href
+  )
+  function release() {
+    for (const link of magnets) link.style.removeProperty('translate')
+  }
+  for (const link of magnets) {
+    link.classList.add('magnetic')
+    link.addEventListener('pointermove', event => {
+      if (motion.matches || event.pointerType !== 'mouse') return
+      const box = link.getBoundingClientRect()
+      const dx = event.clientX - box.left - box.width / 2
+      const dy = event.clientY - box.top - box.height / 2
+      link.style.translate = Math.max(-9, Math.min(9, dx * .15)) + 'px ' + dy * .24 + 'px'
+    })
+    link.addEventListener('pointerleave', release)
+  }
+  motion.addEventListener('change', release)
+  window.addEventListener('blur', release)
+
+  // Add scroll momentum to the continuous CSS marquee.
+  const ticker = document.querySelector<HTMLElement>('.ticker')
+  if (ticker) {
+    let previous = scrollY
+    let width = 1
+    let offset = 0
+    let velocity = 0
+    let frame = 0
+    let last = 0
+    let visible = false
+    new IntersectionObserver(([entry]) => visible = entry.isIntersecting).observe(ticker)
+    function drift(now: number) {
+      const dt = Math.min(32, now - last) / 16.67
+      last = now
+      velocity *= Math.pow(.89, dt)
+      offset = ((offset - velocity * dt) % width + width) % width - width
+      if (visible && !motion.matches) ticker!.style.translate = offset + 'px'
+      frame = visible && !motion.matches && Math.abs(velocity) > .05 ? requestAnimationFrame(drift) : 0
+    }
+    window.addEventListener('scroll', () => {
+      const delta = scrollY - previous
+      previous = scrollY
+      if (!visible || motion.matches) return
+      width = ticker.firstElementChild!.getBoundingClientRect().width
+      if (!width) return
+      offset = (offset % width + width) % width - width
+      velocity = Math.max(-12, Math.min(12, velocity + delta * .065))
+      if (!frame) frame = requestAnimationFrame(drift)
+    }, { passive: true })
+  }
+  function hide() {
+    document.body.classList.remove('tracking')
+  }
+  document.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse' || motion.matches) return hide()
+    document.body.classList.add('tracking')
+    cursor.style.translate = event.clientX + 'px ' + event.clientY + 'px'
+    cursor.classList.toggle(
+      'is-hovering',
+      !!(event.target as Element).closest('a, button, summary, .roadmap-step, .art, .mark'),
+    )
+  })
+  document.documentElement.addEventListener('pointerleave', hide)
+  window.addEventListener('blur', hide)
+  document.addEventListener('keydown', hide)
+  // Split short headings at word boundaries so line breaks stay responsive.
+  const headings = document.querySelectorAll<HTMLElement>(
+    '.row h3, .row h2, .project h3, .cap h3, .exhibits h3, .paper .block > h2, .intro h2'
+  )
+  for (const heading of headings) {
+    if (heading.children.length || motion.matches) continue
+    const title = heading.textContent!.trim()
+    heading.setAttribute('aria-label', title)
+    heading.classList.add('word-reveal')
+    heading.replaceChildren()
+    title.split(/\s+/).forEach((word, i) => {
+      const span = document.createElement('span')
+      span.textContent = word
+      span.setAttribute('aria-hidden', 'true')
+      span.style.setProperty('--word', String(i))
+      if (i) heading.append(' ')
+      heading.append(span)
+    })
+  }
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        entry.target.classList.add('arrived')
+        observer.unobserve(entry.target)
+      }
+    },
+    { rootMargin: '0px 0px -4% 0px' },
+  )
+  document
+    .querySelectorAll(
+      '.project,.mv-header,.mv-panel,.roadmap-header,.roadmap-step,.people article,.split:not(.row),.group,.word-reveal,.row p,.course details,.exhibits p,.cap p,.project p',
+    )
+    .forEach((item) => observer.observe(item))
+</script>
