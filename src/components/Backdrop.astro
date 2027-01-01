@@ -9,11 +9,6 @@
     z-index: -1;
     mask-image: linear-gradient(105deg, #0004, #0008 45%, black);
   }
-  .backdrop[data-scene='teams'] {
-    position: absolute;
-    height: clamp(250px, 34vh, 370px);
-    mask-image: linear-gradient(black, transparent 96%);
-  }
 </style>
 <script>
   const canvas = document.querySelector<HTMLCanvasElement>('.backdrop')!
@@ -59,24 +54,6 @@
         }
       }
       line(0.38 * Math.sin(depth * Math.PI) ** 0.5, i % 8 === 0 ? yellow : orange)
-    }
-  }
-  // The two banks of signals fade out before reaching the team selector.
-  function banks(t: number) {
-    for (const side of [-1, 1]) {
-      for (let i = 0; i < 24; i++) {
-        const edge = side === 1 ? width : 0
-        const span = width * (0.22 + 0.08 * Math.sin(i * 0.31 + t * 0.45))
-        const level = height * (0.08 + i * 0.008)
-        ctx.beginPath()
-        for (let j = 0; j <= 60; j++) {
-          const u = j / 60
-          const px = edge - side * span * u
-          const py = level + height * 0.068 * Math.sin(u * 5 + t * 0.78 + i * 0.13) * u
-          ctx.lineTo(px, py)
-        }
-        line(0.12 + 0.1 * Math.sin(t * 2 - i * 0.4), i % 9 === 0 ? yellow : orange)
-      }
     }
   }
   function spectrum(t: number) {
@@ -138,7 +115,7 @@
       line(0.49 * Math.sin(z * Math.PI), i % 6 ? orange : yellow)
     }
   }
-  const scenes = { projects: terrain, teams: banks, activities: spectrum, join: tunnel }
+  const scenes = { projects: terrain, teams: spectrum, join: tunnel }
   const paint = scenes[canvas.dataset.scene as keyof typeof scenes]
   function draw(now: number) {
     if (!paint || !visible) return

@@ -1,5 +1,6 @@
 ---
 import Diagram from './Diagram.astro'
+import { portal } from '../data/club'
 ---
 <section class="section roadmap" id="roadmap" aria-labelledby="roadmap-heading">
   <div class="wrap block">
@@ -45,7 +46,7 @@ import Diagram from './Diagram.astro'
         </div>
       </article>
     </div>
-    <a class="textLink" href="/activities/">Club activities ↗</a>
+    <a class="textLink" href={portal} target="_blank" rel="noopener noreferrer">Explore AI Activators ↗</a>
   </div>
 </section>
 <style>

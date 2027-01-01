@@ -172,7 +172,7 @@ html {
     from {opacity:0; transform:translateY(.35em); filter:blur(5px)}
     to {opacity:1; transform:none; filter:none}
   }
-  .row p.arrived, .project p.arrived, .exhibits p.arrived, .cap p.arrived {
+  .row p.arrived, .project p.arrived {
     animation: read-in .72s .24s ease-out backwards;
   }
   @keyframes read-in {
@@ -190,20 +190,4 @@ html {
   }
   .row:has(.arrived)::before {animation:rule-in .95s ease-out forwards}
   @keyframes rule-in {to{transform:scaleX(1)}}
-  .course details.arrived {animation:phase-in .52s ease-out backwards}
-  @keyframes phase-in {from{opacity:.25;transform:translateX(14px)}}
-  @supports (background-clip:text) {
-    .course details[open] summary {
-      background-image:linear-gradient(110deg,var(--accent-2) 35%,white 48%,var(--accent-2) 61%);
-      background-size:300% 100%;
-      background-clip:text;
-      color:transparent;
-      animation:shine 1.15s ease-out;
-    }
-    .course details[open] summary:after {color:var(--accent-2)}
-    @keyframes shine {from{background-position:100%}to{background-position:0%}}
-  }
-}
-@media (forced-colors:active) {
-  .course details[open] summary {color:CanvasText}
 }
