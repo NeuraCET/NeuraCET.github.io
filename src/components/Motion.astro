@@ -110,7 +110,7 @@
   document.addEventListener('keydown', hide)
   // Split short headings at word boundaries so line breaks stay responsive.
   const headings = document.querySelectorAll<HTMLElement>(
-    '.row h3, .row h2, .project h3, .cap h3, .exhibits h3, .paper .block > h2, .intro h2'
+    '.row h3, .row h2, .project h3, .paper .block > h2, .intro h2'
   )
   for (const heading of headings) {
     if (heading.children.length || motion.matches) continue
@@ -139,7 +139,7 @@
   )
   document
     .querySelectorAll(
-      '.project,.mv-header,.mv-panel,.roadmap-header,.roadmap-step,.people article,.split:not(.row),.group,.word-reveal,.row p,.course details,.exhibits p,.cap p,.project p',
+      '.project,.mv-header,.mv-panel,.roadmap-header,.roadmap-step,.people article,.split:not(.row),.group,.word-reveal,.row p,.project p',
     )
     .forEach((item) => observer.observe(item))
 </script>

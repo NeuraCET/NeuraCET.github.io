@@ -224,11 +224,6 @@ nav a:hover::after {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .course,
-  .cap,
-  .exhibits article {
-    animation: rise 0.65s ease-out backwards;
-  }
   @keyframes connect {
     from {
       opacity: 0;
@@ -261,9 +256,6 @@ nav a:hover::after {
     color: var(--ink);
   }
   @supports (animation-timeline: view()) {
-    .course,
-    .cap,
-    .exhibits article,
     .project .art,
     .group,
     .people article {
